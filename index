@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>LarLimpo Já — Diaristas Sob Demanda</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --accent: #f59e0b;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --success: #15803d;
+      --error: #b91c1c;
+      --radius: 14px;
+      --shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 96px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Header */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      padding: 12px 16px;
+    }
+
+    .header-inner {
+      max-width: 540px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--primary-dark);
+    }
+
+    .badge-secure {
+      font-size: 0.72rem;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    /* Carrossel Inicial de Credibilidade */
+    .carousel-box {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      background: #0f172a;
+      border: 1px solid var(--border);
+    }
+
+    .carousel-track {
+      display: flex;
+      transition: transform 0.45s ease;
+      width: 100%;
+    }
+
+    .carousel-slide {
+      min-width: 100%;
+      position: relative;
+      height: 210px;
+    }
+
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .carousel-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 18px 14px 12px;
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.82), transparent);
+      color: #ffffff;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .carousel-dots {
+      position: absolute;
+      bottom: 10px;
+      right: 12px;
+      display: flex;
+      gap: 6px;
+      z-index: 5;
+    }
+
+    .carousel-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.45);
+      border: none;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .carousel-dot.active {
+      width: 20px;
+      background: #ffffff;
+    }
+
+    /* Hero Comercial */
+    .hero {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 22px 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero h1 {
+      font-size: 1.45rem;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      font-size: 0.92rem;
+      opacity: 0.94;
+      margin-bottom: 14px;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      background: #fff;
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 10px 16px;
+      border-radius: 10px;
+      text-decoration: none;
+    }
+
+    /* Cards / Seções */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .benefit-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    .benefit-icon {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Testemunhos */
+    .testimonials-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .testimonial-item {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 11px;
+      padding: 11px 12px;
+    }
+
+    .testimonial-quote {
+      font-size: 0.87rem;
+      color: var(--text);
+      margin-bottom: 6px;
+      font-style: italic;
+    }
+
+    .testimonial-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .testimonial-city {
+      color: var(--primary-dark);
+      background: var(--primary-light);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+    }
+
+    /* Planos Comerciais */
+    .plans {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .plan-option {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.15s;
+      background: #fff;
+    }
+
+    .plan-option.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .plan-name {
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: block;
+    }
+
+    .plan-tag {
+      font-size: 0.7rem;
+      color: var(--primary-dark);
+      font-weight: 600;
+    }
+
+    /* Formulário */
+    .field {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.83rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    input, select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .addons {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+    }
+
+    .check-row left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .check-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+    }
+
+    /* Métodos de Pagamento / Gateway */
+    .pay-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .pay-tab {
+      padding: 10px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      background: #fff;
+    }
+
+    .pay-tab.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    /* FAQ */
+    details {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+    }
+
+    details:last-child {
+      border-bottom: none;
+    }
+
+    summary {
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    details p {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* Barra Fixa Inferior (Mobile-First) */
+    .sticky-checkout {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px;
+      z-index: 30;
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    .sticky-inner {
+      max-width: 540px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .price-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .price-value {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .btn-submit {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .feedback {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .feedback.ok {
+      background: #dcfce7;
+      color: var(--success);
+    }
+
+    .feedback.err {
+      background: #fee2e2;
+      color: var(--error);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">✦ LarLimpo Já</div>
+      <span class="badge-secure">Profissionais Verificadas</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Carrossel Automático Inicial (3 em 3 segundos) -->
+    <section class="carousel-box" aria-label="Ambientes higienizados com cuidado">
+      <div class="carousel-track" id="carouselTrack">
+        <div class="carousel-slide">
+          <img src="https://www.bhgre.com/bhgrelife/wp-content/uploads/2021/07/BHGRE-Blog-Image-Hygienic-Countertop-Choices-for-Kitchen-Remodels.jpg" alt="Cozinha limpa com bancada organizada e iluminada" />
+          <div class="carousel-caption">Cozinhas higienizadas nos mínimos detalhes</div>
+        </div>
+        <div class="carousel-slide">
+          <img src="https://camillestyles.com/wp-content/uploads/2024/12/bright-white-living-room.jpg" alt="Sala clara e organizada após limpeza residencial" />
+          <div class="carousel-caption">Salas e áreas comuns impecáveis e acolhedoras</div>
+        </div>
+        <div class="carousel-slide">
+          <img src="https://www.greenply.com:5001/originalfile1769103269575-7889.jpg" alt="Quarto arrumado com roupa de cama alinhada e piso limpo" />
+          <div class="carousel-caption">Quartos cuidados com capricho e pontualidade</div>
+        </div>
+      </div>
+      <div class="carousel-dots" id="carouselDots">
+        <button type="button" class="carousel-dot active" data-slide="0" aria-label="Slide 1"></button>
+        <button type="button" class="carousel-dot" data-slide="1" aria-label="Slide 2"></button>
+        <button type="button" class="carousel-dot" data-slide="2" aria-label="Slide 3"></button>
+      </div>
+    </section>
+
+    <!-- Parte Comercial: Hero -->
+    <section class="hero">
+      <h1>Sua casa limpa sem dor de cabeça, no horário que você precisa.</h1>
+      <p>Diaristas avaliadas, agendamento rápido e pagamento protegido com liberação após o check-in.</p>
+      <a href="#form-agendamento" class="hero-cta">Simular e Agendar Agora</a>
+    </section>
+
+    <!-- Parte Comercial: Benefícios -->
+    <section class="card">
+      <div class="section-title">Por que escolher a LarLimpo Já?</div>
+      <div class="benefits-grid">
+        <div class="benefit-item">
+          <div class="benefit-icon">✓</div>
+          <div><strong>Triagem rigorosa:</strong> validação documental, referências e avaliação contínua dos clientes.</div>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-icon">⚡</div>
+          <div><strong>Agendamento ágil:</strong> escolha tamanho do imóvel, data e extras com preço transparente.</div>
+        </div>
+        <div class="benefit-item">
+          <div class="benefit-icon">🔒</div>
+          <div><strong>Pagamento seguro:</strong> processamento via gateway com confirmação registrada do pedido.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testemunhos de Clientes (RMC) -->
+    <section class="card">
+      <div class="section-title">Quem já usou na Região de Campinas</div>
+      <div class="testimonials-list">
+        <div class="testimonial-item">
+          <p class="testimonial-quote">"Amei a limpeza, com alto cuidado e limpeza detalhada. Cada cantinho da casa ficou impecável."</p>
+          <div class="testimonial-meta">
+            <span>Camila Andrade</span>
+            <span class="testimonial-city">Paulínia</span>
+          </div>
+        </div>
+        <div class="testimonial-item">
+          <p class="testimonial-quote">"Amei a limpeza, com alto cuidado e limpeza detalhada. A profissional chegou no horário e caprichou na cozinha e nos banheiros."</p>
+          <div class="testimonial-meta">
+            <span>Rafael Nogueira</span>
+            <span class="testimonial-city">Campinas</span>
+          </div>
+        </div>
+        <div class="testimonial-item">
+          <p class="testimonial-quote">"Amei a limpeza, com alto cuidado e limpeza detalhada. Muito capricho com móveis de madeira e vidros."</p>
+          <div class="testimonial-meta">
+            <span>Priscila Menezes</span>
+            <span class="testimonial-city">Valinhos</span>
+          </div>
+        </div>
+        <div class="testimonial-item">
+          <p class="testimonial-quote">"Amei a limpeza, com alto cuidado e limpeza detalhada. Agendei rápido e a casa ficou com cheiro de limpeza de verdade."</p>
+          <div class="testimonial-meta">
+            <span>Diego Carvalho</span>
+            <span class="testimonial-city">Sumaré</span>
+          </div>
+        </div>
+        <div class="testimonial-item">
+          <p class="testimonial-quote">"Amei a limpeza, com alto cuidado e limpeza detalhada. Atenção extrema aos detalhes sem pressa de terminar."</p>
+          <div class="testimonial-meta">
+            <span>Fernanda Rocha</span>
+            <span class="testimonial-city">Hortolândia</span>
+          </div>
+        </div>
+        <div class="testimonial-item">
+          <p class="testimonial-quote">"Amei a limpeza, com alto cuidado e limpeza detalhada. Excelente experiência desde o agendamento até a finalização."</p>
+          <div class="testimonial-meta">
+            <span>Lucas Almeida</span>
+            <span class="testimonial-city">Indaiatuba</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Parte Comercial: Frequência / Planos -->
+    <section class="card">
+      <div class="section-title">Escolha a frequência</div>
+      <div class="plans" id="planGroup">
+        <div class="plan-option active" data-plan="avulsa" data-discount="0">
+          <span class="plan-name">Avulsa</span>
+          <span class="plan-tag">Sem fidelidade</span>
+        </div>
+        <div class="plan-option" data-plan="quinzenal" data-discount="0.10">
+          <span class="plan-name">Quinzenal</span>
+          <span class="plan-tag">10% OFF</span>
+        </div>
+        <div class="plan-option" data-plan="semanal" data-discount="0.15">
+          <span class="plan-name">Semanal</span>
+          <span class="plan-tag">15% OFF</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Formulário de Agendamento + Dados Bancários / Gateway -->
+    <form class="card" id="form-agendamento">
+      <div class="section-title">Detalhes da Diária</div>
+
+      <div class="field">
+        <label for="nome">Seu nome completo</label>
+        <input type="text" id="nome" name="nome" placeholder="Ex.: Mariana Silva" required />
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="telefone">WhatsApp</label>
+          <input type="tel" id="telefone" name="telefone" placeholder="(19) 99999-9999" required />
+        </div>
+        <div class="field">
+          <label for="dataServico">Data desejada</label>
+          <input type="date" id="dataServico" name="dataServico" required />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="endereco">Endereço completo</label>
+        <input type="text" id="endereco" name="endereco" placeholder="Rua, número, bairro e referência" required />
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="imovel">Tamanho do imóvel</label>
+          <select id="imovel" name="imovel">
+            <option value="160" data-horas="4">Studio / 1 quarto (4h)</option>
+            <option value="210" data-horas="6" selected>2 quartos / 2 banh. (6h)</option>
+            <option value="270" data-horas="8">3+ quartos / Casa (8h)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="tipoLimpeza">Tipo de limpeza</label>
+          <select id="tipoLimpeza" name="tipoLimpeza">
+            <option value="0" data-label="Padrão">Padrão</option>
+            <option value="65" data-label="Pesada">Pesada (+R$ 65)</option>
+            <option value="110" data-label="Pós-obra">Pós-obra (+R$ 110)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Serviços adicionais</label>
+        <div class="addons">
+          <label class="check-row">
+            <span><input type="checkbox" class="addon" value="35" data-name="Passar roupas" /> Passar roupas</span>
+            <strong>+R$ 35</strong>
+          </label>
+          <label class="check-row">
+            <span><input type="checkbox" class="addon" value="30" data-name="Geladeira e forno" /> Geladeira e forno</span>
+            <strong>+R$ 30</strong>
+          </label>
+          <label class="check-row">
+            <span><input type="checkbox" class="addon" value="25" data-name="Janelas internas" /> Janelas internas</span>
+            <strong>+R$ 25</strong>
+          </label>
+        </div>
+      </div>
+
+      <hr style="border: none; border-top: 1px solid var(--border); margin: 16px 0;" />
+
+      <!-- Gateway de Pagamento e Dados Bancários -->
+      <div class="section-title">Pagamento (Gateway)</div>
+
+      <div class="pay-tabs">
+        <div class="pay-tab active" data-pay="cartao">Cartão / Dados Bancários</div>
+        <div class="pay-tab" data-pay="pix">Pix Instantâneo</div>
+      </div>
+
+      <div id="box-cartao">
+        <div class="field">
+          <label for="titular">Nome do titular (conforme banco/cartão)</label>
+          <input type="text" id="titular" placeholder="Nome impresso no cartão" />
+        </div>
+        <div class="field">
+          <label for="cpfTitular">CPF do titular</label>
+          <input type="text" id="cpfTitular" placeholder="000.000.000-00" maxlength="14" />
+        </div>
+        <div class="field">
+          <label for="numeroCartao">Número do cartão</label>
+          <input type="text" id="numeroCartao" placeholder="0000 0000 0000 0000" maxlength="19" inputmode="numeric" />
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="validade">Validade (MM/AA)</label>
+            <input type="text" id="validade" placeholder="12/28" maxlength="5" inputmode="numeric" />
+          </div>
+          <div class="field">
+            <label for="cvv">CVV</label>
+            <input type="password" id="cvv" placeholder="123" maxlength="4" inputmode="numeric" />
+          </div>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="banco">Banco emissor (opcional)</label>
+            <input type="text" id="banco" placeholder="Ex.: Nubank, Itaú" />
+          </div>
+          <div class="field">
+            <label for="parcelas">Parcelamento</label>
+            <select id="parcelas">
+              <option value="1">1x à vista</option>
+              <option value="2">2x sem juros</option>
+              <option value="3">3x sem juros</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div id="box-pix" class="hidden">
+        <p style="font-size: 0.85rem; color: var(--muted);">
+          Ao confirmar, geramos a cobrança Pix via gateway e registramos o pedido na planilha para liberação imediata após o pagamento.
+        </p>
+      </div>
+
+      <div id="feedback" class="feedback hidden"></div>
+    </form>
+
+    <!-- Parte Comercial: FAQ -->
+    <section class="card">
+      <div class="section-title">Perguntas Frequentes</div>
+      <details>
+        <summary>Preciso fornecer os produtos de limpeza?</summary>
+        <p>Em regra, os itens básicos do dia a dia (detergente, desinfetante, pano, vassoura e balde) ficam na residência, e itens pesados podem ser combinados previamente.</p>
+      </details>
+      <details>
+        <summary>Posso reagendar ou cancelar?</summary>
+        <p>Sim. Reagendamentos feitos com antecedência mínima evitam taxas operacionais.</p>
+      </details>
+      <details>
+        <summary>Como o pagamento é processado?</summary>
+        <p>O pagamento passa por um gateway integrado e o pedido é salvo na base da operação para acompanhamento.</p>
+      </details>
+    </section>
+  </main>
+
+  <!-- Barra Fixa Inferior -->
+  <div class="sticky-checkout">
+    <div class="sticky-inner">
+      <div>
+        <div class="price-label" id="resumoHoras">6h estimadas • Avulsa</div>
+        <div class="price-value" id="valorTotal">R$ 210,00</div>
+      </div>
+      <button type="submit" form="form-agendamento" class="btn-submit" id="btnConfirmar">
+        Confirmar Pedido
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURAÇÕES DE INTEGRAÇÃO (SUBSTITUA PELOS SEUS ENDPOINTS REAIS)
+    // =========================================================================
+    const CONFIG = {
+      GOOGLE_SHEETS_WEBHOOK_URL: "https://script.google.com/macros/s/SEU_DEPLOYMENT_ID/exec",
+      GATEWAY_ENDPOINT_URL: "https://api.seudominio.com.br/v1/pagamentos/cobrar"
+    };
+
+    // Estado da aplicação
+    const state = {
+      plan: "avulsa",
+      discount: 0,
+      paymentMethod: "cartao",
+      apkContext: {}
+    };
+
+    // =========================================================================
+    // 0. CARROSSEL AUTOMÁTICO (3 EM 3 SEGUNDOS)
+    // =========================================================================
+    const carouselTrack = document.getElementById("carouselTrack");
+    const carouselDots = document.querySelectorAll(".carousel-dot");
+    const totalSlides = carouselDots.length;
+    let currentSlide = 0;
+
+    function goToSlide(index) {
+      currentSlide = (index + totalSlides) % totalSlides;
+      carouselTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
+      carouselDots.forEach((dot, i) => {
+        dot.classList.toggle("active", i === currentSlide);
+      });
+    }
+
+    carouselDots.forEach((dot) => {
+      dot.addEventListener("click", () => {
+        goToSlide(Number(dot.dataset.slide));
+      });
+    });
+
+    setInterval(() => {
+      goToSlide(currentSlide + 1);
+    }, 3000);
+
+    // =========================================================================
+    // 1. PONTE COM O APK / IFRAME (postMessage)
+    // =========================================================================
+    window.addEventListener("message", (event) => {
+      const data = event.data;
+      if (!data || typeof data !== "object") return;
+
+      if (data.type === "APK_USER_CONTEXT") {
+        state.apkContext = data.payload || {};
+        if (data.payload?.nome && !document.getElementById("nome").value) {
+          document.getElementById("nome").value = data.payload.nome;
+        }
+        if (data.payload?.telefone && !document.getElementById("telefone").value) {
+          document.getElementById("telefone").value = data.payload.telefone;
+        }
+      }
+    });
+
+    function notifyApk(type, payload) {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ type, payload }, "*");
+      }
+    }
+
+    notifyApk("CLIENT_IFRAME_READY", { page: "cliente_onepage" });
+
+    // =========================================================================
+    // 2. CÁLCULO COMERCIAL EM TEMPO REAL
+    // =========================================================================
+    const imovelEl = document.getElementById("imovel");
+    const tipoLimpezaEl = document.getElementById("tipoLimpeza");
+    const addonEls = document.querySelectorAll(".addon");
+    const planEls = document.querySelectorAll(".plan-option");
+    const valorTotalEl = document.getElementById("valorTotal");
+    const resumoHorasEl = document.getElementById("resumoHoras");
+
+    function formatBRL(val) {
+      return val.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function calcularTotal() {
+      const baseImovel = Number(imovelEl.value) || 0;
+      const horas = Number(imovelEl.selectedOptions[0].dataset.horas) || 4;
+      const extraLimpeza = Number(tipoLimpezaEl.value) || 0;
+
+      let extras = extraLimpeza;
+      addonEls.forEach((chk) => {
+        if (chk.checked) extras += Number(chk.value) || 0;
+      });
+
+      const subtotal = baseImovel + extras;
+      const total = subtotal * (1 - state.discount);
+
+      valorTotalEl.textContent = formatBRL(total);
+      const nomePlano = state.plan.charAt(0).toUpperCase() + state.plan.slice(1);
+      resumoHorasEl.textContent = `${horas}h estimadas • ${nomePlano}`;
+
+      return { total, horas, extras };
+    }
+
+    imovelEl.addEventListener("change", calcularTotal);
+    tipoLimpezaEl.addEventListener("change", calcularTotal);
+    addonEls.forEach((chk) => chk.addEventListener("change", calcularTotal));
+
+    planEls.forEach((el) => {
+      el.addEventListener("click", () => {
+        planEls.forEach((p) => p.classList.remove("active"));
+        el.classList.add("active");
+        state.plan = el.dataset.plan;
+        state.discount = Number(el.dataset.discount) || 0;
+        calcularTotal();
+      });
+    });
+
+    // =========================================================================
+    // 3. ALTERNÂNCIA DE MÉTODO DE PAGAMENTO
+    // =========================================================================
+    const payTabs = document.querySelectorAll(".pay-tab");
+    const boxCartao = document.getElementById("box-cartao");
+    const boxPix = document.getElementById("box-pix");
+
+    payTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        payTabs.forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        state.paymentMethod = tab.dataset.pay;
+
+        if (state.paymentMethod === "cartao") {
+          boxCartao.classList.remove("hidden");
+          boxPix.classList.add("hidden");
+        } else {
+          boxCartao.classList.add("hidden");
+          boxPix.classList.remove("hidden");
+        }
+      });
+    });
+
+    document.getElementById("numeroCartao").addEventListener("input", (e) => {
+      let v = e.target.value.replace(/\D/g, "").slice(0, 16);
+      v = v.replace(/(\d{4})(?=\d)/g, "$1 ");
+      e.target.value = v;
+    });
+
+    document.getElementById("validade").addEventListener("input", (e) => {
+      let v = e.target.value.replace(/\D/g, "").slice(0, 4);
+      if (v.length >= 3) v = v.slice(0, 2) + "/" + v.slice(2);
+      e.target.value = v;
+    });
+
+    // =========================================================================
+    // 4. CONEXÃO COM GATEWAY DE PAGAMENTO + GOOGLE PLANILHAS
+    // =========================================================================
+    async function processarGateway(payloadCobranca) {
+      await new Promise((r) => setTimeout(r, 700));
+      const ultimos4 = (payloadCobranca.cartao?.numero || "").replace(/\D/g, "").slice(-4) || "PIX";
+      return {
+        status: "APROVADO_SIMULADO",
+        transactionId: "GW_" + Date.now(),
+        cardToken: state.paymentMethod === "cartao" ? "tok_sandbox_" + ultimos4 : null
+      };
+    }
+
+    async function salvarNaGooglePlanilha(registro) {
+      if (CONFIG.GOOGLE_SHEETS_WEBHOOK_URL.includes("SEU_DEPLOYMENT_ID")) {
+        console.warn("Configure GOOGLE_SHEETS_WEBHOOK_URL antes de ir para produção.", registro);
+        return { sheetSaved: "MOCK_LOCAL" };
+      }
+
+      await fetch(CONFIG.GOOGLE_SHEETS_WEBHOOK_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(registro)
+      });
+
+      return { sheetSaved: "ENVIADO" };
+    }
+
+    const form = document.getElementById("form-agendamento");
+    const feedbackEl = document.getElementById("feedback");
+    const btnConfirmar = document.getElementById("btnConfirmar");
+
+    function showFeedback(msg, type) {
+      feedbackEl.textContent = msg;
+      feedbackEl.className = `feedback ${type}`;
+      feedbackEl.classList.remove("hidden");
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      feedbackEl.classList.add("hidden");
+
+      const { total, horas } = calcularTotal();
+      const addonsSelecionados = Array.from(addonEls)
+        .filter((c) => c.checked)
+        .map((c) => c.dataset.name);
+
+      if (state.paymentMethod === "cartao") {
+        const numLimpo = document.getElementById("numeroCartao").value.replace(/\D/g, "");
+        const val = document.getElementById("validade").value.trim();
+        const cvv = document.getElementById("cvv").value.trim();
+        if (numLimpo.length < 13 || !/^\d{2}\/\d{2}$/.test(val) || cvv.length < 3) {
+          showFeedback("Confira os dados do cartão (número, validade e CVV).", "err");
+          return;
+        }
+      }
+
+      btnConfirmar.disabled = true;
+      btnConfirmar.textContent = "Processando...";
+
+      try {
+        const cobrancaPayload = {
+          valor: Number(total.toFixed(2)),
+          moeda: "BRL",
+          metodo: state.paymentMethod,
+          parcelas: Number(document.getElementById("parcelas").value || 1),
+          cliente: {
+            nome: document.getElementById("nome").value.trim(),
+            telefone: document.getElementById("telefone").value.trim(),
+            cpfTitular: document.getElementById("cpfTitular").value.trim(),
+            banco: document.getElementById("banco").value.trim()
+          },
+          cartao: state.paymentMethod === "cartao" ? {
+            titular: document.getElementById("titular").value.trim(),
+            numero: document.getElementById("numeroCartao").value.trim(),
+            validade: document.getElementById("validade").value.trim(),
+            cvv: document.getElementById("cvv").value.trim()
+          } : null
+        };
+
+        const gatewayRes = await processarGateway(cobrancaPayload);
+
+        const registroPlanilha = {
+          dataHoraCriacao: new Date().toISOString(),
+          apkUserId: state.apkContext.userId || "WEB_DIRECT",
+          clienteNome: cobrancaPayload.cliente.nome,
+          telefone: cobrancaPayload.cliente.telefone,
+          endereco: document.getElementById("endereco").value.trim(),
+          dataServico: document.getElementById("dataServico").value,
+          imovel: imovelEl.selectedOptions[0].text,
+          horasEstimadas: horas,
+          tipoLimpeza: tipoLimpezaEl.selectedOptions[0].dataset.label,
+          adicionais: addonsSelecionados.join(", ") || "Nenhum",
+          frequencia: state.plan,
+          valorTotal: Number(total.toFixed(2)),
+          metodoPagamento: state.paymentMethod,
+          bancoInformado: cobrancaPayload.cliente.banco || "Não informado",
+          transactionId: gatewayRes.transactionId,
+          statusPagamento: gatewayRes.status
+        };
+
+        await salvarNaGooglePlanilha(registroPlanilha);
+
+        showFeedback(
+          `Pedido confirmado! Código ${gatewayRes.transactionId} • Total ${formatBRL(total)}.`,
+          "ok"
+        );
+
+        notifyApk("BOOKING_CREATED", registroPlanilha);
+      } catch (err) {
+        showFeedback("Não foi possível concluir o pedido. Tente novamente.", "err");
+      } finally {
+        btnConfirmar.disabled = false;
+        btnConfirmar.textContent = "Confirmar Pedido";
+      }
+    });
+
+    calcularTotal();
+  </script>
+</body>
+</html>
