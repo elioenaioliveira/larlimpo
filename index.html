@@ -277,6 +277,116 @@
       transition: 0.15s;
       background: #fff;
     }
+    /* Parte Estética / Cuidado com o Lar */
+    .estetica-box {
+      background: linear-gradient(180deg, #ffffff 0%, #f0fdfa 100%);
+      border: 1px solid #99f6e4;
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    /* Chamada para Baixar o App Android */
+    .app-download-box {
+      background: linear-gradient(135deg, #0f172a 0%, var(--primary-dark) 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .app-download-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .app-download-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .app-download-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 6px;
+    }
+
+    .app-download-desc {
+      font-size: 0.86rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 14px;
+    }
+
+    .app-download-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background: #ffffff;
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 0.92rem;
+      text-decoration: none;
+      padding: 12px 16px;
+      border-radius: 11px;
+    }
+
+    .app-download-note {
+      font-size: 0.76rem;
+      color: rgba(255, 255, 255, 0.78);
+      margin-top: 10px;
+      line-height: 1.4;
+    }
+
+    .estetica-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .estetica-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: var(--primary-light);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .estetica-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .estetica-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .estetica-chip {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+    }
 
     .plan-option.active {
       border-color: var(--primary);
@@ -586,7 +696,43 @@
         </div>
       </div>
     </section>
-
+<!-- Parte Estética -->
+    <div class="estetica-box" id="parte-estetica">
+      <div class="estetica-header">
+        <div class="section-title" style="margin-bottom: 0;">Sensação de Casa Renovada</div>
+        <span class="estetica-tag">Padrão LarLimpo</span>
+      </div>
+      <p class="estetica-sub">
+        Cada ambiente é finalizado com atenção ao visual, organização de superfícies e aroma leve para deixar o espaço pronto para relaxar.
+      </p>
+      <div class="estetica-chips">
+        <span class="estetica-chip">✦ Bancadas e vidros sem marcas</span>
+        <span class="estetica-chip">✦ Almofadas e mantas alinhadas</span>
+        <span class="estetica-chip">✦ Piso seco e brilho natural</span>
+      </div>
+    </div>
+    <!-- Chamada para Baixar o App -->
+    <div class="app-download-box" id="baixar-app">
+      <div class="app-download-top">
+        <span class="app-download-badge">ANDROID • APK</span>
+        <span style="font-size: 0.78rem; opacity: 0.85;">Acesso rápido</span>
+      </div>
+      <div class="app-download-title">Tenha o LarLimpo Já direto na tela do seu celular</div>
+      <p class="app-download-desc">
+        Baixe o aplicativo para acompanhar agendamentos com mais praticidade e abrir a plataforma em um toque.
+      </p>
+      <a
+        href="download/lar%20limpo.apk"
+        download="lar limpo.apk"
+        class="app-download-btn"
+      >
+        <span>⬇</span>
+        <span>Baixe nosso aplicativo</span>
+      </a>
+      <p class="app-download-note">
+        Ao baixar pelo navegador, o Android pode solicitar permissão para instalar aplicativos desta fonte.
+      </p>
+    </div>
     <!-- Parte Comercial: Frequência / Planos -->
     <section class="card">
       <div class="section-title">Escolha a frequência</div>
