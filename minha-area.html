@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Minha Área — LarLimpo Já</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 32px;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      padding: 12px 16px;
+    }
+
+    .header-inner {
+      max-width: 540px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--primary-dark);
+    }
+
+    .badge-app {
+      font-size: 0.72rem;
+      background: var(--primary);
+      color: #ffffff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .minha-area-box {
+      background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 100%);
+      border: 1.5px solid #5eead4;
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .minha-area-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: var(--primary-dark);
+    }
+
+    .minha-area-sub {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .minha-area-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .minha-area-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px;
+      font-size: 0.86rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .btn-notif {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .btn-link {
+      display: inline-block;
+      margin-top: 14px;
+      text-decoration: none;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 10px 14px;
+      border-radius: 10px;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">✦ LarLimpo Já</div>
+      <span class="badge-app">Minha Área • App</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="minha-area-box" id="minha-area" aria-label="Minha Área">
+      <div class="minha-area-title">Minha Área</div>
+      <p class="minha-area-sub">
+        Olá, <strong id="areaUsuarioNome">Cliente</strong>. Você está acessando pelo aplicativo.
+      </p>
+
+      <div class="minha-area-grid">
+        <div class="minha-area-item">
+          <div>
+            <strong>Notificações:</strong>
+            <span id="statusNotificacao">Verificando...</span>
+          </div>
+          <button type="button" class="btn-notif" id="btnSolicitarNotif">Permitir</button>
+        </div>
+
+        <div class="minha-area-item">
+          <div>
+            <strong>Status da sessão:</strong>
+            <span id="statusSessao">Conectado no App</span>
+          </div>
+        </div>
+      </div>
+
+      <a href="index.html" class="btn-link">Ir para agendamento</a>
+    </section>
+  </main>
+
+  <script>
+    const statusNotifEl = document.getElementById("statusNotificacao");
+    const btnSolicitarNotif = document.getElementById("btnSolicitarNotif");
+    const areaUsuarioNomeEl = document.getElementById("areaUsuarioNome");
+
+    function notifyApk(type, payload) {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ type, payload }, "*");
+      }
+    }
+
+    function atualizarStatusNotificacao() {
+      if (!statusNotifEl) return;
+
+      if (!("Notification" in window)) {
+        statusNotifEl.textContent = "Não suportado neste WebView";
+        if (btnSolicitarNotif) btnSolicitarNotif.classList.add("hidden");
+        return;
+      }
+
+      const perm = Notification.permission;
+      if (perm === "granted") {
+        statusNotifEl.textContent = "Permitidas";
+        if (btnSolicitarNotif) btnSolicitarNotif.classList.add("hidden");
+      } else if (perm === "denied") {
+        statusNotifEl.textContent = "Bloqueadas no aparelho";
+        if (btnSolicitarNotif) btnSolicitarNotif.classList.add("hidden");
+      } else {
+        statusNotifEl.textContent = "Pendente";
+        if (btnSolicitarNotif) btnSolicitarNotif.classList.remove("hidden");
+      }
+    }
+
+    async function solicitarPermissaoNotificacao(autoRequest = false) {
+      notifyApk("REQUEST_NOTIFICATION_PERMISSION", { autoRequest });
+
+      if (!("Notification" in window)) {
+        atualizarStatusNotificacao();
+        return "unsupported";
+      }
+
+      if (Notification.permission === "granted") {
+        atualizarStatusNotificacao();
+        return "granted";
+      }
+
+      if (Notification.permission !== "denied") {
+        try {
+          const result = await Notification.requestPermission();
+          atualizarStatusNotificacao();
+          notifyApk("NOTIFICATION_PERMISSION_RESULT", { permission: result });
+          return result;
+        } catch (err) {
+          console.warn("Não foi possível solicitar permissão de notificação:", err);
+        }
+      }
+
+      atualizarStatusNotificacao();
+      return Notification.permission;
+    }
+
+    if (btnSolicitarNotif) {
+      btnSolicitarNotif.addEventListener("click", () => {
+        solicitarPermissaoNotificacao(false);
+      });
+    }
+
+    window.addEventListener("message", (event) => {
+      const data = event.data;
+      if (!data || typeof data !== "object") return;
+
+      if (data.type === "APK_USER_CONTEXT" && data.payload?.nome && areaUsuarioNomeEl) {
+        areaUsuarioNomeEl.textContent = data.payload.nome;
+      }
+    });
+
+    notifyApk("MINHA_AREA_READY", { page: "minha-area.html" });
+    atualizarStatusNotificacao();
+    solicitarPermissaoNotificacao(true);
+  </script>
+</body>
+</html>
