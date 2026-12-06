@@ -587,6 +587,63 @@
       background: #fee2e2;
       color: var(--error);
     }
+    /* Minha Área (visível quando carregado dentro do iframe/app) */
+    .minha-area-box {
+      background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 100%);
+      border: 1.5px solid #5eead4;
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .minha-area-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .minha-area-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--primary);
+      color: #ffffff;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .minha-area-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .minha-area-item {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .btn-notif {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid #5eead4;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
   </style>
 </head>
 <body>
@@ -599,6 +656,7 @@
   </header>
 
   <main class="container">
+    
     <!-- Carrossel Automático Inicial (3 em 3 segundos) -->
     <section class="carousel-box" aria-label="Ambientes higienizados com cuidado">
       <div class="carousel-track" id="carouselTrack">
@@ -627,6 +685,36 @@
       <h1>Sua casa limpa sem dor de cabeça, no horário que você precisa.</h1>
       <p>Diaristas avaliadas, agendamento rápido e pagamento protegido com liberação após o check-in.</p>
       <a href="#form-agendamento" class="hero-cta">Simular e Agendar Agora</a>
+    </section>
+
+    <!-- Minha Área (aparece apenas quando dentro de um iframe / app) -->
+    <section class="minha-area-box hidden" id="minha-area" aria-label="Minha Área">
+      <div class="minha-area-header">
+        <div class="section-title" style="margin-bottom: 0;">Minha Área</div>
+        <span class="minha-area-pill">Modo App</span>
+      </div>
+      <p style="font-size: 0.85rem; color: var(--muted);">
+        Bem-vindo, <strong id="areaUsuarioNome">Cliente</strong>. Gerencie seu acesso e alertas pelo app.
+      </p>
+
+      <div class="minha-area-grid">
+        <div class="minha-area-item">
+          <div>
+            <strong>Notificações do app:</strong>
+            <span id="statusNotificacao">Verificando...</span>
+          </div>
+          <button type="button" class="btn-notif" id="btnSolicitarNotif">Ativar</button>
+        </div>
+        <div class="minha-area-item">
+          <div>
+            <strong>Agendamento:</strong>
+            <span id="areaResumoStatus">Pronto para novo pedido</span>
+          </div>
+          <a href="#form-agendamento" style="font-size: 0.8rem; font-weight: 700; color: var(--primary-dark); text-decoration: none;">
+            Agendar ↓
+          </a>
+        </div>
+      </div>
     </section>
 
     <!-- Parte Comercial: Benefícios -->
@@ -1174,6 +1262,107 @@
     });
 
     calcularTotal();
+
+    // =========================================================================
+    // DETECÇÃO DE IFRAME + MINHA ÁREA + OCULTAR DOWNLOAD + NOTIFICAÇÕES
+    // =========================================================================
+    const minhaAreaEl = document.getElementById("minha-area");
+    const baixarAppEl = document.getElementById("baixar-app");
+    const statusNotifEl = document.getElementById("statusNotificacao");
+    const btnSolicitarNotif = document.getElementById("btnSolicitarNotif");
+    const areaUsuarioNomeEl = document.getElementById("areaUsuarioNome");
+
+    function isRunningInIframe() {
+      try {
+        return window.self !== window.top;
+      } catch (e) {
+        return true;
+      }
+    }
+
+    function atualizarStatusNotificacao() {
+      if (!statusNotifEl) return;
+      if (!("Notification" in window)) {
+        statusNotifEl.textContent = "Não suportado neste WebView";
+        if (btnSolicitarNotif) btnSolicitarNotif.classList.add("hidden");
+        return;
+      }
+
+      const perm = Notification.permission;
+      if (perm === "granted") {
+        statusNotifEl.textContent = "Ativadas";
+        if (btnSolicitarNotif) btnSolicitarNotif.classList.add("hidden");
+      } else if (perm === "denied") {
+        statusNotifEl.textContent = "Bloqueadas nas configurações";
+        if (btnSolicitarNotif) btnSolicitarNotif.classList.add("hidden");
+      } else {
+        statusNotifEl.textContent = "Pendente";
+        if (btnSolicitarNotif) btnSolicitarNotif.classList.remove("hidden");
+      }
+    }
+
+    async function solicitarPermissaoNotificacao(autoRequest = false) {
+      notifyApk("REQUEST_NOTIFICATION_PERMISSION", { autoRequest });
+
+      if (!("Notification" in window)) {
+        atualizarStatusNotificacao();
+        return "unsupported";
+      }
+
+      if (Notification.permission === "granted") {
+        atualizarStatusNotificacao();
+        return "granted";
+      }
+
+      if (Notification.permission !== "denied") {
+        try {
+          const result = await Notification.requestPermission();
+          atualizarStatusNotificacao();
+          notifyApk("NOTIFICATION_PERMISSION_RESULT", { permission: result });
+          return result;
+        } catch (err) {
+          console.warn("Falha ao solicitar permissão de notificação:", err);
+        }
+      }
+
+      atualizarStatusNotificacao();
+      return Notification.permission;
+    }
+
+    function aplicarModoIframe() {
+      const inIframe = isRunningInIframe();
+
+      if (inIframe) {
+        if (minhaAreaEl) minhaAreaEl.classList.remove("hidden");
+        if (baixarAppEl) baixarAppEl.classList.add("hidden");
+
+        atualizarStatusNotificacao();
+        notifyApk("IFRAME_APP_MODE_ACTIVE", { hasMinhaArea: true });
+
+        // Tenta pedir permissão automaticamente ao entrar no iframe (com fallback no clique do usuário)
+        solicitarPermissaoNotificacao(true);
+      } else {
+        if (minhaAreaEl) minhaAreaEl.classList.add("hidden");
+        if (baixarAppEl) baixarAppEl.classList.remove("hidden");
+      }
+    }
+
+    if (btnSolicitarNotif) {
+      btnSolicitarNotif.addEventListener("click", () => {
+        solicitarPermissaoNotificacao(false);
+      });
+    }
+
+    // Se o APK mandar o nome do usuário via postMessage, atualiza também a "Minha Área"
+    window.addEventListener("message", (event) => {
+      const data = event.data;
+      if (!data || typeof data !== "object") return;
+      if (data.type === "APK_USER_CONTEXT" && data.payload?.nome && areaUsuarioNomeEl) {
+        areaUsuarioNomeEl.textContent = data.payload.nome;
+      }
+    });
+
+    aplicarModoIframe();
   </script>
 </body>
 </html>
