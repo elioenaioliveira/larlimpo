@@ -9,11 +9,14 @@
       --primary: #0f766e;
       --primary-dark: #115e59;
       --primary-light: #ccfbf1;
+      --accent: #f59e0b;
       --bg: #f8fafc;
       --surface: #ffffff;
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
+      --success: #15803d;
+      --error: #b91c1c;
       --radius: 14px;
       --shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
     }
@@ -30,7 +33,7 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
-      padding-bottom: 32px;
+      padding-bottom: 36px;
     }
 
     header {
@@ -51,12 +54,10 @@
     }
 
     .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
       font-weight: 800;
       font-size: 1.1rem;
       color: var(--primary-dark);
+      text-decoration: none;
     }
 
     .badge-app {
@@ -75,68 +76,239 @@
       padding: 16px;
     }
 
-    .minha-area-box {
-      background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 100%);
-      border: 1.5px solid #5eead4;
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px;
+      padding: 16px;
       margin-bottom: 16px;
       box-shadow: var(--shadow);
     }
 
-    .minha-area-title {
-      font-size: 1.15rem;
+    .title {
+      font-size: 1.1rem;
       font-weight: 800;
-      margin-bottom: 6px;
       color: var(--primary-dark);
+      margin-bottom: 6px;
     }
 
-    .minha-area-sub {
-      font-size: 0.86rem;
+    .subtitle {
+      font-size: 0.85rem;
       color: var(--muted);
       margin-bottom: 14px;
     }
 
-    .minha-area-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
+    .field {
+      margin-bottom: 12px;
     }
 
-    .minha-area-item {
-      background: var(--surface);
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 11px 12px;
       border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 12px;
-      font-size: 0.86rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      font-family: inherit;
+      background: #fff;
     }
 
-    .btn-notif {
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .btn-primary {
+      width: 100%;
       background: var(--primary);
       color: #ffffff;
       border: none;
+      border-radius: 11px;
+      padding: 12px 16px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary-dark);
+      border: 1px solid var(--border);
       border-radius: 9px;
-      padding: 8px 12px;
-      font-size: 0.8rem;
+      padding: 7px 11px;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
+    }
+
+    /* Perfil */
+    .profile-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .profile-avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--primary);
+      background: var(--primary-light);
       flex-shrink: 0;
     }
 
-    .btn-link {
-      display: inline-block;
-      margin-top: 14px;
-      text-decoration: none;
+    /* Cards de Saldo (Total, Congelado, Livre) */
+    .saldo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .saldo-card {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 8px;
+      text-align: center;
+      background: #f8fafc;
+    }
+
+    .saldo-card.livre {
       background: var(--primary-light);
-      color: var(--primary-dark);
+      border-color: #5eead4;
+    }
+
+    .saldo-card.congelado {
+      background: #fffbeb;
+      border-color: #fde68a;
+    }
+
+    .saldo-label {
+      display: block;
+      font-size: 0.68rem;
       font-weight: 700;
-      font-size: 0.86rem;
-      padding: 10px 14px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .saldo-val {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .info-row {
+      background: #f8fafc;
+      border: 1px solid var(--border);
       border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.84rem;
+    }
+
+    .info-label {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--muted);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .info-val {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Agendamentos e Avaliação */
+    .ag-item {
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #f8fafc;
+    }
+
+    .ag-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .status-pill {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .status-pill.AGENDADO {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .status-pill.CONCLUIDO {
+      background: #dcfce7;
+      color: var(--success);
+    }
+
+    /* Estrelas de Avaliação (1 a 5) */
+    .stars-picker {
+      display: flex;
+      gap: 6px;
+      margin: 8px 0 10px;
+    }
+
+    .star-btn {
+      font-size: 1.55rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #cbd5e1;
+      line-height: 1;
+      padding: 2px;
+    }
+
+    .star-btn.active {
+      color: var(--accent);
+    }
+
+    .feedback {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.83rem;
+      font-weight: 600;
+    }
+
+    .feedback.ok {
+      background: #dcfce7;
+      color: var(--success);
+    }
+
+    .feedback.err {
+      background: #fee2e2;
+      color: var(--error);
     }
 
     .hidden {
@@ -147,118 +319,364 @@
 <body>
   <header>
     <div class="header-inner">
-      <div class="brand">✦ LarLimpo Já</div>
-      <span class="badge-app">Minha Área • App</span>
+      <a href="index.html" class="brand">✦ LarLimpo Já</a>
+      <span class="badge-app">Área do Cliente</span>
     </div>
   </header>
 
   <main class="container">
-    <section class="minha-area-box" id="minha-area" aria-label="Minha Área">
-      <div class="minha-area-title">Minha Área</div>
-      <p class="minha-area-sub">
-        Olá, <strong id="areaUsuarioNome">Cliente</strong>. Você está acessando pelo aplicativo.
-      </p>
+    <!-- LOGIN -->
+    <section class="card" id="loginSection">
+      <div class="title">Acessar Minha Área</div>
+      <p class="subtitle">Entre com o CPF e o WhatsApp cadastrados no seu agendamento.</p>
 
-      <div class="minha-area-grid">
-        <div class="minha-area-item">
-          <div>
-            <strong>Notificações:</strong>
-            <span id="statusNotificacao">Verificando...</span>
-          </div>
-          <button type="button" class="btn-notif" id="btnSolicitarNotif">Permitir</button>
+      <form id="loginForm">
+        <div class="field">
+          <label for="loginCpf">CPF</label>
+          <input type="text" id="loginCpf" placeholder="000.000.000-00" maxlength="14" inputmode="numeric" required />
         </div>
-
-        <div class="minha-area-item">
-          <div>
-            <strong>Status da sessão:</strong>
-            <span id="statusSessao">Conectado no App</span>
-          </div>
+        <div class="field">
+          <label for="loginTelefone">WhatsApp</label>
+          <input type="tel" id="loginTelefone" placeholder="(19) 99999-9999" maxlength="15" inputmode="tel" required />
         </div>
-      </div>
-
-      <a href="index.html" class="btn-link">Ir para agendamento</a>
+        <button type="submit" class="btn-primary" id="btnLogin">Entrar</button>
+        <div id="loginError" class="feedback err hidden"></div>
+      </form>
     </section>
+
+    <!-- ÁREA LOGADA -->
+    <div id="loggedArea" class="hidden">
+      <!-- Dados e Saldos -->
+      <section class="card">
+        <div class="profile-header">
+          <img id="userFoto" class="profile-avatar" src="" alt="Foto do cliente" />
+          <div style="flex: 1;">
+            <div class="title" id="userNome" style="margin-bottom: 2px;">—</div>
+            <div style="font-size: 0.74rem; color: var(--muted);" id="userId">ID: —</div>
+          </div>
+          <button type="button" class="btn-outline" id="btnLogout">Sair</button>
+        </div>
+
+        <!-- Controle de Saldo em Reais -->
+        <div class="saldo-grid">
+          <div class="saldo-card">
+            <span class="saldo-label">Valor Total</span>
+            <span class="saldo-val" id="saldoTotal">R$ 0,00</span>
+          </div>
+          <div class="saldo-card congelado">
+            <span class="saldo-label">Congelado</span>
+            <span class="saldo-val" id="saldoCongelado">R$ 0,00</span>
+          </div>
+          <div class="saldo-card livre">
+            <span class="saldo-label">Valor Livre</span>
+            <span class="saldo-val" id="saldoLivre">R$ 0,00</span>
+          </div>
+        </div>
+
+        <div class="info-list">
+          <div class="info-row">
+            <span class="info-label">Modalidade Contratada</span>
+            <span class="info-val" id="userModalidade">—</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Último Pagamento Efetuado</span>
+            <span class="info-val" id="userPagamento">—</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">CPF • WhatsApp</span>
+            <span class="info-val" id="userDocs">—</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Endereço</span>
+            <span class="info-val" id="userEndereco">—</span>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 8px; margin-top: 14px;">
+          <a href="index.html?view=booking" class="btn-primary" style="text-align: center; text-decoration: none;">
+            + Agendar / Adicionar Saldo
+          </a>
+        </div>
+      </section>
+
+      <!-- Meus Atendimentos e Avaliação da Profissional -->
+      <section class="card">
+        <div class="title">Meus Atendimentos & Avaliações</div>
+        <p class="subtitle">Acompanhe diárias marcadas (saldo congelado) e avalie a profissional após o atendimento.</p>
+        <div id="agendamentosList"></div>
+      </section>
+    </div>
   </main>
 
   <script>
-    const statusNotifEl = document.getElementById("statusNotificacao");
-    const btnSolicitarNotif = document.getElementById("btnSolicitarNotif");
-    const areaUsuarioNomeEl = document.getElementById("areaUsuarioNome");
+    const GOOGLE_SHEETS_API_URL = "https://script.google.com/macros/s/AKfycbwY0McWM4YOhaHcsdPxjHBAT_hh1ZXdRgLWdTZC6auz40_8sJHz_hBKx-eb1X9MdGCC/exec";
+    const STORAGE_KEY = "larlimpo_cliente_sessao";
 
-    function notifyApk(type, payload) {
-      if (window.parent && window.parent !== window) {
-        window.parent.postMessage({ type, payload }, "*");
-      }
+    let currentUser = null;
+    let currentAgendamentos = [];
+
+    const loginSection = document.getElementById("loginSection");
+    const loggedArea = document.getElementById("loggedArea");
+    const loginForm = document.getElementById("loginForm");
+    const btnLogin = document.getElementById("btnLogin");
+    const loginError = document.getElementById("loginError");
+
+    function onlyDigits(v) {
+      return String(v || "").replace(/\D/g, "");
     }
 
-    function atualizarStatusNotificacao() {
-      if (!statusNotifEl) return;
+    function formatBRL(v) {
+      return (Number(v) || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
 
-      if (!("Notification" in window)) {
-        statusNotifEl.textContent = "Não suportado neste WebView";
-        if (btnSolicitarNotif) btnSolicitarNotif.classList.add("hidden");
+    function formatCpf(cpf) {
+      const d = onlyDigits(cpf).padStart(11, "0").slice(-11);
+      return d.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, "$1.$2.$3-$4");
+    }
+
+    function formatTel(tel) {
+      const d = onlyDigits(tel);
+      if (d.length === 11) return d.replace(/(\d{2})(\d{5})(\d{4})/, "($1) $2-$3");
+      if (d.length === 10) return d.replace(/(\d{2})(\d{4})(\d{4})/, "($1) $2-$3");
+      return tel;
+    }
+
+    document.getElementById("loginCpf").addEventListener("input", (e) => {
+      let v = onlyDigits(e.target.value).slice(0, 11);
+      v = v.replace(/(\d{3})(\d)/, "$1.$2");
+      v = v.replace(/(\d{3})(\d)/, "$1.$2");
+      v = v.replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+      e.target.value = v;
+    });
+
+    document.getElementById("loginTelefone").addEventListener("input", (e) => {
+      let v = onlyDigits(e.target.value).slice(0, 11);
+      if (v.length > 6) v = v.replace(/(\d{2})(\d{5})(\d{0,4})/, "($1) $2-$3");
+      else if (v.length > 2) v = v.replace(/(\d{2})(\d{0,5})/, "($1) $2");
+      e.target.value = v;
+    });
+
+    function renderSaldos(user) {
+      document.getElementById("saldoTotal").textContent = formatBRL(user.valor_total);
+      document.getElementById("saldoCongelado").textContent = formatBRL(user.valor_congelado);
+      document.getElementById("saldoLivre").textContent = formatBRL(user.valor_livre);
+    }
+
+    function renderAgendamentos() {
+      const container = document.getElementById("agendamentosList");
+      if (!currentAgendamentos.length) {
+        container.innerHTML = `<p style="font-size: 0.85rem; color: var(--muted);">Nenhum atendimento registrado ainda.</p>`;
         return;
       }
 
-      const perm = Notification.permission;
-      if (perm === "granted") {
-        statusNotifEl.textContent = "Permitidas";
-        if (btnSolicitarNotif) btnSolicitarNotif.classList.add("hidden");
-      } else if (perm === "denied") {
-        statusNotifEl.textContent = "Bloqueadas no aparelho";
-        if (btnSolicitarNotif) btnSolicitarNotif.classList.add("hidden");
-      } else {
-        statusNotifEl.textContent = "Pendente";
-        if (btnSolicitarNotif) btnSolicitarNotif.classList.remove("hidden");
-      }
+      container.innerHTML = currentAgendamentos.map((ag) => {
+        const isAgendado = String(ag.status).toUpperCase() === "AGENDADO";
+        const jaAvaliado = Number(ag.avaliacao_estrelas) > 0;
+
+        return `
+          <div class="ag-item" id="card_${ag.agendamento_id}">
+            <div class="ag-top">
+              <strong>${ag.data_servico || "Data a definir"} • ${formatBRL(ag.valor_diaria)}</strong>
+              <span class="status-pill ${isAgendado ? "AGENDADO" : "CONCLUIDO"}">
+                ${isAgendado ? "Congelado (Agendado)" : "Concluído"}
+              </span>
+            </div>
+            <div style="font-size: 0.82rem; color: var(--muted); margin-bottom: 8px;">
+              Profissional: <strong>${ag.diarista_nome || "Profissional Verificada"}</strong> • Modalidade: ${ag.modalidade}
+            </div>
+
+            ${isAgendado ? `
+              <button type="button" class="btn-outline" onclick="confirmarConclusao('${ag.agendamento_id}')">
+                Confirmar Atendimento Efetuado (Debitar Saldo)
+              </button>
+            ` : ""}
+
+            ${!isAgendado && jaAvaliado ? `
+              <div style="margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); font-size: 0.83rem;">
+                <div>Sua avaliação: <strong style="color: var(--accent);">${"★".repeat(Number(ag.avaliacao_estrelas))}</strong> (${ag.avaliacao_estrelas}/5)</div>
+                ${ag.avaliacao_comentario ? `<div style="color: var(--muted); font-style: italic;">"${ag.avaliacao_comentario}"</div>` : ""}
+              </div>
+            ` : ""}
+
+            ${!isAgendado && !jaAvaliado ? `
+              <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border);">
+                <label>Avalie a profissional (1 a 5 estrelas):</label>
+                <div class="stars-picker" data-ag="${ag.agendamento_id}" data-selected="5">
+                  ${[1, 2, 3, 4, 5].map((n) => `
+                    <button type="button" class="star-btn active" data-val="${n}" onclick="selecionarEstrela('${ag.agendamento_id}', ${n})">★</button>
+                  `).join("")}
+                </div>
+                <textarea id="coment_${ag.agendamento_id}" rows="2" placeholder="Conte como foi o atendimento da profissional..."></textarea>
+                <button type="button" class="btn-primary" style="margin-top: 8px; padding: 9px;" onclick="enviarAvaliacao('${ag.agendamento_id}', '${(ag.diarista_nome || "Profissional Verificada").replace(/'/g, "")}')">
+                  Enviar Avaliação
+                </button>
+                <div id="fb_${ag.agendamento_id}" class="feedback hidden"></div>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
     }
 
-    async function solicitarPermissaoNotificacao(autoRequest = false) {
-      notifyApk("REQUEST_NOTIFICATION_PERMISSION", { autoRequest });
+    function renderLoggedArea(user, agendamentos) {
+      currentUser = user;
+      currentAgendamentos = agendamentos || [];
 
-      if (!("Notification" in window)) {
-        atualizarStatusNotificacao();
-        return "unsupported";
+      const fallbackAvatar = `https://ui-avatars.com/api/?name=${encodeURIComponent(user.nome || "Cliente")}&background=ccfbf1&color=115e59&bold=true`;
+      const fotoEl = document.getElementById("userFoto");
+      fotoEl.src = user.foto && user.foto.trim() ? user.foto : fallbackAvatar;
+      fotoEl.onerror = () => { fotoEl.src = fallbackAvatar; };
+
+      document.getElementById("userNome").textContent = user.nome || "Cliente";
+      document.getElementById("userId").textContent = `ID: ${user.id || "—"}`;
+      document.getElementById("userModalidade").textContent = user.modalidade_contratada || "Avulsa";
+      document.getElementById("userPagamento").textContent = user.ultimo_pagamento_efetuado || "—";
+      document.getElementById("userDocs").textContent = `${formatCpf(user.cpf)} • ${formatTel(user.telefone)}`;
+      document.getElementById("userEndereco").textContent = user.endereco || "—";
+
+      renderSaldos(user);
+      renderAgendamentos();
+
+      loginSection.classList.add("hidden");
+      loggedArea.classList.remove("hidden");
+    }
+
+    window.selecionarEstrela = function (agId, nota) {
+      const picker = document.querySelector(`.stars-picker[data-ag="${agId}"]`);
+      if (!picker) return;
+      picker.dataset.selected = String(nota);
+      picker.querySelectorAll(".star-btn").forEach((btn) => {
+        btn.classList.toggle("active", Number(btn.dataset.val) <= nota);
+      });
+    };
+
+    window.confirmarConclusao = async function (agendamentoId) {
+      try {
+        const res = await fetch(GOOGLE_SHEETS_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "concluir_atendimento",
+            agendamento_id: agendamentoId
+          })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          currentUser.valor_total = data.saldos.valor_total;
+          currentUser.valor_congelado = data.saldos.valor_congelado;
+          currentUser.valor_livre = data.saldos.valor_livre;
+          currentAgendamentos = data.agendamentos;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({ user: currentUser, agendamentos: currentAgendamentos }));
+          renderSaldos(currentUser);
+          renderAgendamentos();
+        }
+      } catch (err) {
+        alert("Não foi possível atualizar o atendimento agora.");
       }
+    };
 
-      if (Notification.permission === "granted") {
-        atualizarStatusNotificacao();
-        return "granted";
-      }
+    window.enviarAvaliacao = async function (agendamentoId, diaristaNome) {
+      const picker = document.querySelector(`.stars-picker[data-ag="${agendamentoId}"]`);
+      const estrelas = Number(picker?.dataset.selected || 5);
+      const comentario = document.getElementById(`coment_${agendamentoId}`)?.value.trim() || "";
+      const fb = document.getElementById(`fb_${agendamentoId}`);
 
-      if (Notification.permission !== "denied") {
-        try {
-          const result = await Notification.requestPermission();
-          atualizarStatusNotificacao();
-          notifyApk("NOTIFICATION_PERMISSION_RESULT", { permission: result });
-          return result;
-        } catch (err) {
-          console.warn("Não foi possível solicitar permissão de notificação:", err);
+      try {
+        const res = await fetch(GOOGLE_SHEETS_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "avaliar",
+            agendamento_id: agendamentoId,
+            cliente_id: currentUser.id,
+            cliente_nome: currentUser.nome,
+            diarista_nome: diaristaNome,
+            estrelas,
+            comentario
+          })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          const item = currentAgendamentos.find((a) => a.agendamento_id === agendamentoId);
+          if (item) {
+            item.avaliacao_estrelas = estrelas;
+            item.avaliacao_comentario = comentario;
+          }
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({ user: currentUser, agendamentos: currentAgendamentos }));
+          renderAgendamentos();
+        } else if (fb) {
+          fb.textContent = data.error || "Erro ao enviar avaliação.";
+          fb.className = "feedback err";
+          fb.classList.remove("hidden");
+        }
+      } catch (err) {
+        if (fb) {
+          fb.textContent = "Falha de conexão ao salvar avaliação.";
+          fb.className = "feedback err";
+          fb.classList.remove("hidden");
         }
       }
+    };
 
-      atualizarStatusNotificacao();
-      return Notification.permission;
-    }
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      loginError.classList.add("hidden");
 
-    if (btnSolicitarNotif) {
-      btnSolicitarNotif.addEventListener("click", () => {
-        solicitarPermissaoNotificacao(false);
-      });
-    }
+      const cpf = onlyDigits(document.getElementById("loginCpf").value);
+      const telefone = onlyDigits(document.getElementById("loginTelefone").value);
 
-    window.addEventListener("message", (event) => {
-      const data = event.data;
-      if (!data || typeof data !== "object") return;
+      btnLogin.disabled = true;
+      btnLogin.textContent = "Carregando...";
 
-      if (data.type === "APK_USER_CONTEXT" && data.payload?.nome && areaUsuarioNomeEl) {
-        areaUsuarioNomeEl.textContent = data.payload.nome;
+      try {
+        const url = `${GOOGLE_SHEETS_API_URL}?action=login&cpf=${encodeURIComponent(cpf)}&telefone=${encodeURIComponent(telefone)}`;
+        const res = await fetch(url);
+        const data = await res.json();
+
+        if (!data.ok || !data.user) {
+          loginError.textContent = data.error || "Cadastro não encontrado.";
+          loginError.classList.remove("hidden");
+          return;
+        }
+
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ user: data.user, agendamentos: data.agendamentos }));
+        renderLoggedArea(data.user, data.agendamentos);
+      } catch (err) {
+        loginError.textContent = "Erro ao conectar com a planilha.";
+        loginError.classList.remove("hidden");
+      } finally {
+        btnLogin.disabled = false;
+        btnLogin.textContent = "Entrar";
       }
     });
 
-    notifyApk("MINHA_AREA_READY", { page: "minha-area.html" });
-    atualizarStatusNotificacao();
-    solicitarPermissaoNotificacao(true);
+    document.getElementById("btnLogout").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      loggedArea.classList.add("hidden");
+      loginSection.classList.remove("hidden");
+    });
+
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved);
+        if (parsed.user) renderLoggedArea(parsed.user, parsed.agendamentos);
+      } catch (e) {
+        localStorage.removeItem(STORAGE_KEY);
+      }
+    } 
+    const registroPlanilha = {
+          action: "criar_agendamento",
+          nome: cobrancaPayload.cliente.nome,
+          cpf: cobrancaPayload.cliente.cpfTitular,
+          telefone: cobrancaPayload.cliente.telefone,
+          modalidade_contratada: state.plan.charAt(0).toUpperCase() + state.plan.slice(1),
+          valor_pago: Number(total.toFixed(2)),
+          valor_diaria: Number(valorDiaria.toFixed(2)),
+          data_servico: document.getElementById("dataServico").value,
+          endereco: document.getElementById("endereco").value.trim(),
+          foto: state.apkContext.foto || ""
+        };
   </script>
 </body>
 </html>

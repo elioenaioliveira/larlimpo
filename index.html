@@ -59,6 +59,13 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .brand {
@@ -77,6 +84,16 @@
       padding: 4px 8px;
       border-radius: 999px;
       font-weight: 600;
+    }
+
+    .btn-area-cliente {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: var(--primary);
+      padding: 5px 11px;
+      border-radius: 999px;
+      text-decoration: none;
     }
 
     /* Carrossel Inicial de Credibilidade */
@@ -223,42 +240,111 @@
       flex-shrink: 0;
     }
 
-    /* Testemunhos */
-    .testimonials-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+    /* Testemunhos em Carrossel Automático (Fade) */
+    .testimonials-carousel {
+      position: relative;
+      min-height: 148px;
     }
 
-    .testimonial-item {
+    .testimonial-slide {
       border: 1px solid var(--border);
       background: #f8fafc;
-      border-radius: 11px;
-      padding: 11px 12px;
+      border-radius: 12px;
+      padding: 14px;
+      opacity: 0;
+      visibility: hidden;
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: opacity 0.65s ease, visibility 0.65s ease, transform 0.65s ease;
+      transform: translateY(4px);
+    }
+
+    .testimonial-slide.active {
+      opacity: 1;
+      visibility: visible;
+      position: relative;
+      transform: translateY(0);
     }
 
     .testimonial-quote {
-      font-size: 0.87rem;
+      font-size: 0.88rem;
       color: var(--text);
-      margin-bottom: 6px;
+      margin-bottom: 12px;
       font-style: italic;
+      line-height: 1.45;
     }
 
-    .testimonial-meta {
+    .testimonial-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.78rem;
-      color: var(--muted);
-      font-weight: 600;
+      gap: 10px;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .testimonial-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--primary-light);
+      flex-shrink: 0;
+      background: #e2e8f0;
+    }
+
+    .testimonial-name {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+      display: block;
+      line-height: 1.2;
+    }
+
+    .testimonial-stars {
+      font-size: 0.72rem;
+      color: var(--accent);
+      letter-spacing: 1px;
     }
 
     .testimonial-city {
       color: var(--primary-dark);
       background: var(--primary-light);
-      padding: 2px 8px;
+      padding: 3px 9px;
       border-radius: 999px;
       font-size: 0.72rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .testimonials-dots {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .testimonial-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+
+    .testimonial-dot.active {
+      width: 20px;
+      background: var(--primary);
     }
 
     /* Planos Comerciais */
@@ -277,6 +363,24 @@
       transition: 0.15s;
       background: #fff;
     }
+
+    .plan-option.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .plan-name {
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: block;
+    }
+
+    .plan-tag {
+      font-size: 0.7rem;
+      color: var(--primary-dark);
+      font-weight: 600;
+    }
+
     /* Parte Estética / Cuidado com o Lar */
     .estetica-box {
       background: linear-gradient(180deg, #ffffff 0%, #f0fdfa 100%);
@@ -286,6 +390,46 @@
       margin-bottom: 16px;
       box-shadow: var(--shadow);
     }
+
+    .estetica-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .estetica-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: var(--primary-light);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .estetica-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .estetica-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .estetica-chip {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+    }
+
     /* Chamada para Baixar o App Android */
     .app-download-box {
       background: linear-gradient(135deg, #0f172a 0%, var(--primary-dark) 100%);
@@ -349,62 +493,6 @@
       line-height: 1.4;
     }
 
-    .estetica-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .estetica-tag {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--primary-dark);
-      background: var(--primary-light);
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    .estetica-sub {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-bottom: 12px;
-    }
-
-    .estetica-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .estetica-chip {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--text);
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 6px 12px;
-    }
-
-    .plan-option.active {
-      border-color: var(--primary);
-      background: var(--primary-light);
-    }
-
-    .plan-name {
-      font-size: 0.82rem;
-      font-weight: 700;
-      display: block;
-    }
-
-    .plan-tag {
-      font-size: 0.7rem;
-      color: var(--primary-dark);
-      font-weight: 600;
-    }
-
     /* Formulário */
     .field {
       margin-bottom: 12px;
@@ -454,12 +542,6 @@
       padding: 9px 12px;
       border-radius: 10px;
       font-size: 0.86rem;
-    }
-
-    .check-row left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
     }
 
     .check-row input[type="checkbox"] {
@@ -587,6 +669,7 @@
       background: #fee2e2;
       color: var(--error);
     }
+
     /* Minha Área (visível quando carregado dentro do iframe/app) */
     .minha-area-box {
       background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 100%);
@@ -650,13 +733,15 @@
 
   <header>
     <div class="header-inner">
-      <div class="brand">✦ LarLimpo agora!</div>
-      <span class="badge-secure">Profissionais Verificadas</span>
+      <div class="brand">✦ LarLimpo Já</div>
+      <div class="header-actions">
+        <a href="minha-area.html" class="btn-area-cliente">Área do Cliente</a>
+        <span class="badge-secure">Verificadas</span>
+      </div>
     </div>
   </header>
 
   <main class="container">
-    
     <!-- Carrossel Automático Inicial (3 em 3 segundos) -->
     <section class="carousel-box" aria-label="Ambientes higienizados com cuidado">
       <div class="carousel-track" id="carouselTrack">
@@ -736,55 +821,110 @@
       </div>
     </section>
 
-    <!-- Testemunhos de Clientes (RMC) -->
-    <section class="card">
-      <div class="section-title">Quem já usou na Região de Campinas</div>
-      <div class="testimonials-list">
-        <div class="testimonial-item">
+    <!-- Testemunhos de Clientes (RMC) — Carrossel Fade -->
+    <section class="card" id="secao-testemunhos">
+      <div class="section-title">
+        <span>Quem já usou na Região de Campinas</span>
+        <span style="font-size: 0.75rem; color: var(--muted); font-weight: 600;">★ 4,9</span>
+      </div>
+
+      <div class="testimonials-carousel" id="testimonialsCarousel">
+        <div class="testimonial-slide active">
           <p class="testimonial-quote">"Amei a limpeza, com alto cuidado e limpeza detalhada. Cada cantinho da casa ficou impecável."</p>
-          <div class="testimonial-meta">
-            <span>Camila Andrade</span>
+          <div class="testimonial-footer">
+            <div class="testimonial-author">
+              <img class="testimonial-avatar" src="https://randomuser.me/api/portraits/women/44.jpg" alt="Foto de Camila Andrade" loading="lazy" />
+              <div>
+                <span class="testimonial-name">Camila Andrade</span>
+                <span class="testimonial-stars">★★★★★</span>
+              </div>
+            </div>
             <span class="testimonial-city">Paulínia</span>
           </div>
         </div>
-        <div class="testimonial-item">
+
+        <div class="testimonial-slide">
           <p class="testimonial-quote">"Amei a limpeza, com alto cuidado e limpeza detalhada. A profissional chegou no horário e caprichou na cozinha e nos banheiros."</p>
-          <div class="testimonial-meta">
-            <span>Rafael Nogueira</span>
+          <div class="testimonial-footer">
+            <div class="testimonial-author">
+              <img class="testimonial-avatar" src="https://randomuser.me/api/portraits/men/32.jpg" alt="Foto de Rafael Nogueira" loading="lazy" />
+              <div>
+                <span class="testimonial-name">Rafael Nogueira</span>
+                <span class="testimonial-stars">★★★★★</span>
+              </div>
+            </div>
             <span class="testimonial-city">Campinas</span>
           </div>
         </div>
-        <div class="testimonial-item">
+
+        <div class="testimonial-slide">
           <p class="testimonial-quote">"Amei a limpeza, com alto cuidado e limpeza detalhada. Muito capricho com móveis de madeira e vidros."</p>
-          <div class="testimonial-meta">
-            <span>Priscila Menezes</span>
+          <div class="testimonial-footer">
+            <div class="testimonial-author">
+              <img class="testimonial-avatar" src="https://randomuser.me/api/portraits/women/68.jpg" alt="Foto de Priscila Menezes" loading="lazy" />
+              <div>
+                <span class="testimonial-name">Priscila Menezes</span>
+                <span class="testimonial-stars">★★★★★</span>
+              </div>
+            </div>
             <span class="testimonial-city">Valinhos</span>
           </div>
         </div>
-        <div class="testimonial-item">
+
+        <div class="testimonial-slide">
           <p class="testimonial-quote">"Amei a limpeza, com alto cuidado e limpeza detalhada. Agendei rápido e a casa ficou com cheiro de limpeza de verdade."</p>
-          <div class="testimonial-meta">
-            <span>Diego Carvalho</span>
+          <div class="testimonial-footer">
+            <div class="testimonial-author">
+              <img class="testimonial-avatar" src="https://randomuser.me/api/portraits/men/75.jpg" alt="Foto de Diego Carvalho" loading="lazy" />
+              <div>
+                <span class="testimonial-name">Diego Carvalho</span>
+                <span class="testimonial-stars">★★★★★</span>
+              </div>
+            </div>
             <span class="testimonial-city">Sumaré</span>
           </div>
         </div>
-        <div class="testimonial-item">
+
+        <div class="testimonial-slide">
           <p class="testimonial-quote">"Amei a limpeza, com alto cuidado e limpeza detalhada. Atenção extrema aos detalhes sem pressa de terminar."</p>
-          <div class="testimonial-meta">
-            <span>Fernanda Rocha</span>
+          <div class="testimonial-footer">
+            <div class="testimonial-author">
+              <img class="testimonial-avatar" src="https://randomuser.me/api/portraits/women/26.jpg" alt="Foto de Fernanda Rocha" loading="lazy" />
+              <div>
+                <span class="testimonial-name">Fernanda Rocha</span>
+                <span class="testimonial-stars">★★★★★</span>
+              </div>
+            </div>
             <span class="testimonial-city">Hortolândia</span>
           </div>
         </div>
-        <div class="testimonial-item">
+
+        <div class="testimonial-slide">
           <p class="testimonial-quote">"Amei a limpeza, com alto cuidado e limpeza detalhada. Excelente experiência desde o agendamento até a finalização."</p>
-          <div class="testimonial-meta">
-            <span>Lucas Almeida</span>
+          <div class="testimonial-footer">
+            <div class="testimonial-author">
+              <img class="testimonial-avatar" src="https://randomuser.me/api/portraits/men/52.jpg" alt="Foto de Lucas Almeida" loading="lazy" />
+              <div>
+                <span class="testimonial-name">Lucas Almeida</span>
+                <span class="testimonial-stars">★★★★★</span>
+              </div>
+            </div>
             <span class="testimonial-city">Indaiatuba</span>
           </div>
         </div>
       </div>
+
+      <div class="testimonials-dots" id="testimonialsDots">
+        <button type="button" class="testimonial-dot active" data-tindex="0" aria-label="Depoimento 1"></button>
+        <button type="button" class="testimonial-dot" data-tindex="1" aria-label="Depoimento 2"></button>
+        <button type="button" class="testimonial-dot" data-tindex="2" aria-label="Depoimento 3"></button>
+        <button type="button" class="testimonial-dot" data-tindex="3" aria-label="Depoimento 4"></button>
+        <button type="button" class="testimonial-dot" data-tindex="4" aria-label="Depoimento 5"></button>
+        <button type="button" class="testimonial-dot" data-tindex="5" aria-label="Depoimento 6"></button>
+      </div>
     </section>
-<!-- Parte Estética -->
+
+    <!-- Parte Estética -->
     <div class="estetica-box" id="parte-estetica">
       <div class="estetica-header">
         <div class="section-title" style="margin-bottom: 0;">Sensação de Casa Renovada</div>
@@ -799,6 +939,7 @@
         <span class="estetica-chip">✦ Piso seco e brilho natural</span>
       </div>
     </div>
+
     <!-- Chamada para Baixar o App -->
     <div class="app-download-box" id="baixar-app">
       <div class="app-download-top">
@@ -821,21 +962,22 @@
         Ao baixar pelo navegador, o Android pode solicitar permissão para instalar aplicativos desta fonte.
       </p>
     </div>
+
     <!-- Parte Comercial: Frequência / Planos -->
     <section class="card">
       <div class="section-title">Escolha a frequência</div>
       <div class="plans" id="planGroup">
-        <div class="plan-option active" data-plan="avulsa" data-discount="0">
+        <div class="plan-option active" data-plan="avulsa" data-discount="0" data-diarias="1">
           <span class="plan-name">Avulsa</span>
-          <span class="plan-tag">Sem fidelidade</span>
+          <span class="plan-tag">1 diária</span>
         </div>
-        <div class="plan-option" data-plan="quinzenal" data-discount="0.10">
+        <div class="plan-option" data-plan="quinzenal" data-discount="0.10" data-diarias="2">
           <span class="plan-name">Quinzenal</span>
-          <span class="plan-tag">10% OFF</span>
+          <span class="plan-tag">2 diárias • 10% OFF</span>
         </div>
-        <div class="plan-option" data-plan="semanal" data-discount="0.15">
-          <span class="plan-name">Semanal</span>
-          <span class="plan-tag">15% OFF</span>
+        <div class="plan-option" data-plan="mensal" data-discount="0.15" data-diarias="4">
+          <span class="plan-name">Mensal</span>
+          <span class="plan-tag">4 diárias • 15% OFF</span>
         </div>
       </div>
     </section>
@@ -996,17 +1138,34 @@
     // CONFIGURAÇÕES DE INTEGRAÇÃO (SUBSTITUA PELOS SEUS ENDPOINTS REAIS)
     // =========================================================================
     const CONFIG = {
-      GOOGLE_SHEETS_WEBHOOK_URL: "https://script.google.com/macros/s/SEU_DEPLOYMENT_ID/exec",
+      GOOGLE_SHEETS_WEBHOOK_URL: "https://script.google.com/macros/s/AKfycbwY0McWM4YOhaHcsdPxjHBAT_hh1ZXdRgLWdTZC6auz40_8sJHz_hBKx-eb1X9MdGCC/exec",
       GATEWAY_ENDPOINT_URL: "https://api.seudominio.com.br/v1/pagamentos/cobrar"
     };
 
+    const IFRAME_TARGET_HTML = "minha-area.html";
+
     // Estado da aplicação
     const state = {
+      diarias: 1,
       plan: "avulsa",
       discount: 0,
       paymentMethod: "cartao",
       apkContext: {}
     };
+
+    function isRunningInIframe() {
+      try {
+        return window.self !== window.top;
+      } catch (e) {
+        return true;
+      }
+    }
+
+    function notifyApk(type, payload) {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ type, payload }, "*");
+      }
+    }
 
     // =========================================================================
     // 0. CARROSSEL AUTOMÁTICO (3 EM 3 SEGUNDOS)
@@ -1037,26 +1196,31 @@
     // =========================================================================
     // 1. PONTE COM O APK / IFRAME (postMessage)
     // =========================================================================
+    const minhaAreaEl = document.getElementById("minha-area");
+    const baixarAppEl = document.getElementById("baixar-app");
+    const statusNotifEl = document.getElementById("statusNotificacao");
+    const btnSolicitarNotif = document.getElementById("btnSolicitarNotif");
+    const areaUsuarioNomeEl = document.getElementById("areaUsuarioNome");
+
     window.addEventListener("message", (event) => {
       const data = event.data;
       if (!data || typeof data !== "object") return;
 
       if (data.type === "APK_USER_CONTEXT") {
         state.apkContext = data.payload || {};
-        if (data.payload?.nome && !document.getElementById("nome").value) {
-          document.getElementById("nome").value = data.payload.nome;
+        if (data.payload?.nome) {
+          if (!document.getElementById("nome").value) {
+            document.getElementById("nome").value = data.payload.nome;
+          }
+          if (areaUsuarioNomeEl) {
+            areaUsuarioNomeEl.textContent = data.payload.nome;
+          }
         }
         if (data.payload?.telefone && !document.getElementById("telefone").value) {
           document.getElementById("telefone").value = data.payload.telefone;
         }
       }
     });
-
-    function notifyApk(type, payload) {
-      if (window.parent && window.parent !== window) {
-        window.parent.postMessage({ type, payload }, "*");
-      }
-    }
 
     notifyApk("CLIENT_IFRAME_READY", { page: "cliente_onepage" });
 
@@ -1085,13 +1249,14 @@
       });
 
       const subtotal = baseImovel + extras;
-      const total = subtotal * (1 - state.discount);
+      const valorDiaria = subtotal * (1 - state.discount);
+      const total = valorDiaria * state.diarias;
 
       valorTotalEl.textContent = formatBRL(total);
       const nomePlano = state.plan.charAt(0).toUpperCase() + state.plan.slice(1);
-      resumoHorasEl.textContent = `${horas}h estimadas • ${nomePlano}`;
+      resumoHorasEl.textContent = `${horas}h/diária • ${nomePlano} (${state.diarias}x)`;
 
-      return { total, horas, extras };
+      return { total, valorDiaria, horas, extras };
     }
 
     imovelEl.addEventListener("change", calcularTotal);
@@ -1104,6 +1269,7 @@
         el.classList.add("active");
         state.plan = el.dataset.plan;
         state.discount = Number(el.dataset.discount) || 0;
+        state.diarias = Number(el.dataset.diarias) || 1;
         calcularTotal();
       });
     });
@@ -1186,10 +1352,7 @@
       e.preventDefault();
       feedbackEl.classList.add("hidden");
 
-      const { total, horas } = calcularTotal();
-      const addonsSelecionados = Array.from(addonEls)
-        .filter((c) => c.checked)
-        .map((c) => c.dataset.name);
+      const { total, valorDiaria } = calcularTotal();
 
       if (state.paymentMethod === "cartao") {
         const numLimpo = document.getElementById("numeroCartao").value.replace(/\D/g, "");
@@ -1205,15 +1368,19 @@
       btnConfirmar.textContent = "Processando...";
 
       try {
+        const clienteNome = document.getElementById("nome").value.trim();
+        const clienteTelefone = document.getElementById("telefone").value.trim();
+        const cpfTitular = document.getElementById("cpfTitular").value.trim();
+
         const cobrancaPayload = {
           valor: Number(total.toFixed(2)),
           moeda: "BRL",
           metodo: state.paymentMethod,
           parcelas: Number(document.getElementById("parcelas").value || 1),
           cliente: {
-            nome: document.getElementById("nome").value.trim(),
-            telefone: document.getElementById("telefone").value.trim(),
-            cpfTitular: document.getElementById("cpfTitular").value.trim(),
+            nome: clienteNome,
+            telefone: clienteTelefone,
+            cpfTitular: cpfTitular,
             banco: document.getElementById("banco").value.trim()
           },
           cartao: state.paymentMethod === "cartao" ? {
@@ -1226,23 +1393,18 @@
 
         const gatewayRes = await processarGateway(cobrancaPayload);
 
+        // Envia apenas os dados não sensíveis alinhados à estrutura da planilha
         const registroPlanilha = {
-          dataHoraCriacao: new Date().toISOString(),
-          apkUserId: state.apkContext.userId || "WEB_DIRECT",
-          clienteNome: cobrancaPayload.cliente.nome,
-          telefone: cobrancaPayload.cliente.telefone,
+          action: "criar_agendamento",
+          nome: clienteNome,
+          cpf: cpfTitular,
+          telefone: clienteTelefone,
+          modalidade_contratada: state.plan.charAt(0).toUpperCase() + state.plan.slice(1),
+          valor_pago: Number(total.toFixed(2)),
+          valor_diaria: Number(valorDiaria.toFixed(2)),
+          data_servico: document.getElementById("dataServico").value,
           endereco: document.getElementById("endereco").value.trim(),
-          dataServico: document.getElementById("dataServico").value,
-          imovel: imovelEl.selectedOptions[0].text,
-          horasEstimadas: horas,
-          tipoLimpeza: tipoLimpezaEl.selectedOptions[0].dataset.label,
-          adicionais: addonsSelecionados.join(", ") || "Nenhum",
-          frequencia: state.plan,
-          valorTotal: Number(total.toFixed(2)),
-          metodoPagamento: state.paymentMethod,
-          bancoInformado: cobrancaPayload.cliente.banco || "Não informado",
-          transactionId: gatewayRes.transactionId,
-          statusPagamento: gatewayRes.status
+          foto: state.apkContext.foto || ""
         };
 
         await salvarNaGooglePlanilha(registroPlanilha);
@@ -1252,7 +1414,11 @@
           "ok"
         );
 
-        notifyApk("BOOKING_CREATED", registroPlanilha);
+        notifyApk("BOOKING_CREATED", {
+          transactionId: gatewayRes.transactionId,
+          valorTotal: Number(total.toFixed(2)),
+          modalidade: registroPlanilha.modalidade_contratada
+        });
       } catch (err) {
         showFeedback("Não foi possível concluir o pedido. Tente novamente.", "err");
       } finally {
@@ -1264,22 +1430,8 @@
     calcularTotal();
 
     // =========================================================================
-    // DETECÇÃO DE IFRAME + MINHA ÁREA + OCULTAR DOWNLOAD + NOTIFICAÇÕES
+    // MODO IFRAME, REDIRECIONAMENTO E NOTIFICAÇÕES
     // =========================================================================
-    const minhaAreaEl = document.getElementById("minha-area");
-    const baixarAppEl = document.getElementById("baixar-app");
-    const statusNotifEl = document.getElementById("statusNotificacao");
-    const btnSolicitarNotif = document.getElementById("btnSolicitarNotif");
-    const areaUsuarioNomeEl = document.getElementById("areaUsuarioNome");
-
-    function isRunningInIframe() {
-      try {
-        return window.self !== window.top;
-      } catch (e) {
-        return true;
-      }
-    }
-
     function atualizarStatusNotificacao() {
       if (!statusNotifEl) return;
       if (!("Notification" in window)) {
@@ -1338,13 +1490,28 @@
 
         atualizarStatusNotificacao();
         notifyApk("IFRAME_APP_MODE_ACTIVE", { hasMinhaArea: true });
-
-        // Tenta pedir permissão automaticamente ao entrar no iframe (com fallback no clique do usuário)
         solicitarPermissaoNotificacao(true);
       } else {
         if (minhaAreaEl) minhaAreaEl.classList.add("hidden");
         if (baixarAppEl) baixarAppEl.classList.remove("hidden");
       }
+    }
+
+    function redirectIfInIframe() {
+      if (!isRunningInIframe()) return;
+      if (new URLSearchParams(window.location.search).get("view") === "booking") return;
+
+      const currentFile = window.location.pathname.split("/").pop() || "index.html";
+      if (currentFile.toLowerCase() === IFRAME_TARGET_HTML.toLowerCase()) return;
+
+      notifyApk("IFRAME_REDIRECTING", {
+        from: currentFile,
+        to: IFRAME_TARGET_HTML
+      });
+
+      const targetUrl = new URL(IFRAME_TARGET_HTML, window.location.href);
+      targetUrl.search = window.location.search;
+      window.location.replace(targetUrl.toString());
     }
 
     if (btnSolicitarNotif) {
@@ -1353,16 +1520,60 @@
       });
     }
 
-    // Se o APK mandar o nome do usuário via postMessage, atualiza também a "Minha Área"
-    window.addEventListener("message", (event) => {
-      const data = event.data;
-      if (!data || typeof data !== "object") return;
-      if (data.type === "APK_USER_CONTEXT" && data.payload?.nome && areaUsuarioNomeEl) {
-        areaUsuarioNomeEl.textContent = data.payload.nome;
+    redirectIfInIframe();
+    aplicarModoIframe();
+
+    // =========================================================================
+    // CARROSSEL AUTOMÁTICO DE TESTEMUNHOS (FADE A CADA 4 SEGUNDOS)
+    // =========================================================================
+    const testimonialSlides = document.querySelectorAll(".testimonial-slide");
+    const testimonialDots = document.querySelectorAll(".testimonial-dot");
+    const testimonialsCarouselEl = document.getElementById("testimonialsCarousel");
+    let currentTestimonial = 0;
+    let testimonialTimer = null;
+
+    function showTestimonial(index) {
+      if (!testimonialSlides.length) return;
+      currentTestimonial = (index + testimonialSlides.length) % testimonialSlides.length;
+
+      testimonialSlides.forEach((slide, i) => {
+        slide.classList.toggle("active", i === currentTestimonial);
+      });
+
+      testimonialDots.forEach((dot, i) => {
+        dot.classList.toggle("active", i === currentTestimonial);
+      });
+    }
+
+    function startTestimonialAutoplay() {
+      stopTestimonialAutoplay();
+      testimonialTimer = setInterval(() => {
+        showTestimonial(currentTestimonial + 1);
+      }, 4000);
+    }
+
+    function stopTestimonialAutoplay() {
+      if (testimonialTimer) {
+        clearInterval(testimonialTimer);
+        testimonialTimer = null;
       }
+    }
+
+    testimonialDots.forEach((dot) => {
+      dot.addEventListener("click", () => {
+        showTestimonial(Number(dot.dataset.tindex));
+        startTestimonialAutoplay();
+      });
     });
 
-    aplicarModoIframe();
+    if (testimonialsCarouselEl) {
+      testimonialsCarouselEl.addEventListener("mouseenter", stopTestimonialAutoplay);
+      testimonialsCarouselEl.addEventListener("mouseleave", startTestimonialAutoplay);
+      testimonialsCarouselEl.addEventListener("touchstart", stopTestimonialAutoplay, { passive: true });
+      testimonialsCarouselEl.addEventListener("touchend", startTestimonialAutoplay);
+    }
+
+    startTestimonialAutoplay();
   </script>
 </body>
 </html>
