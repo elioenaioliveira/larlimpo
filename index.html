@@ -727,6 +727,65 @@
       cursor: pointer;
       flex-shrink: 0;
     }
+    /* Indicador de Etapas (Checkout Progressivo) */
+    .steps-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .step-pill {
+      text-align: center;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 7px 6px;
+      border-radius: 9px;
+      background: #f1f5f9;
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .step-pill.active {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border-color: #5eead4;
+    }
+
+    .step-pill.done {
+      background: #dcfce7;
+      color: var(--success);
+      border-color: #86efac;
+    }
+
+    .step-nav {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .btn-step-next {
+      flex: 1;
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 11px;
+      padding: 12px 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .btn-step-back {
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 14px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -736,6 +795,7 @@
       <div class="brand">✦ LarLimpo Já</div>
       <div class="header-actions">
         <a href="minha-area.html" class="btn-area-cliente">Área do Cliente</a>
+        <a href="diarista.html" class="btn-area-cliente">Área da Diarista</a>
         <span class="badge-secure">Verificadas</span>
       </div>
     </div>
@@ -982,105 +1042,141 @@
       </div>
     </section>
 
-    <!-- Formulário de Agendamento + Dados Bancários / Gateway -->
-    <form class="card" id="form-agendamento">
-      <div class="section-title">Detalhes da Diária</div>
-
-      <div class="field">
-        <label for="nome">Seu nome completo</label>
-        <input type="text" id="nome" name="nome" placeholder="Ex.: Mariana Silva" required />
+<!-- Fluxo Progressivo de Agendamento (Oculto até clicar em "Agendar Agora") -->
+    <form class="card hidden" id="form-agendamento">
+      <div class="steps-bar">
+        <div class="step-pill active" id="indStep1">1. Serviço</div>
+        <div class="step-pill" id="indStep2">2. Seus Dados</div>
+        <div class="step-pill" id="indStep3">3. Pagamento</div>
       </div>
 
-      <div class="row-2">
+      <!-- ETAPA 1: FREQUÊNCIA E DETALHES DA DIÁRIA -->
+      <div id="bookingStep1">
+        <div class="section-title">1. Escolha o Plano e a Diária</div>
+
         <div class="field">
-          <label for="telefone">WhatsApp</label>
-          <input type="tel" id="telefone" name="telefone" placeholder="(19) 99999-9999" required />
+          <label>Frequência</label>
+          <div class="plans" id="planGroup">
+            <div class="plan-option active" data-plan="avulsa" data-discount="0" data-diarias="1">
+              <span class="plan-name">Avulsa</span>
+              <span class="plan-tag">1 diária</span>
+            </div>
+            <div class="plan-option" data-plan="quinzenal" data-discount="0.10" data-diarias="2">
+              <span class="plan-name">Quinzenal</span>
+              <span class="plan-tag">2 diárias • 10% OFF</span>
+            </div>
+            <div class="plan-option" data-plan="mensal" data-discount="0.15" data-diarias="4">
+              <span class="plan-name">Mensal</span>
+              <span class="plan-tag">4 diárias • 15% OFF</span>
+            </div>
+          </div>
         </div>
+
         <div class="field">
-          <label for="dataServico">Data desejada</label>
+          <label for="dataServico">Data desejada para a 1ª diária</label>
           <input type="date" id="dataServico" name="dataServico" required />
         </div>
-      </div>
 
-      <div class="field">
-        <label for="endereco">Endereço completo</label>
-        <input type="text" id="endereco" name="endereco" placeholder="Rua, número, bairro e referência" required />
-      </div>
-
-      <div class="row-2">
-        <div class="field">
-          <label for="imovel">Tamanho do imóvel</label>
-          <select id="imovel" name="imovel">
-            <option value="160" data-horas="4">Studio / 1 quarto (4h)</option>
-            <option value="210" data-horas="6" selected>2 quartos / 2 banh. (6h)</option>
-            <option value="270" data-horas="8">3+ quartos / Casa (8h)</option>
-          </select>
-        </div>
-        <div class="field">
-          <label for="tipoLimpeza">Tipo de limpeza</label>
-          <select id="tipoLimpeza" name="tipoLimpeza">
-            <option value="0" data-label="Padrão">Padrão</option>
-            <option value="65" data-label="Pesada">Pesada (+R$ 65)</option>
-            <option value="110" data-label="Pós-obra">Pós-obra (+R$ 110)</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="field">
-        <label>Serviços adicionais</label>
-        <div class="addons">
-          <label class="check-row">
-            <span><input type="checkbox" class="addon" value="35" data-name="Passar roupas" /> Passar roupas</span>
-            <strong>+R$ 35</strong>
-          </label>
-          <label class="check-row">
-            <span><input type="checkbox" class="addon" value="30" data-name="Geladeira e forno" /> Geladeira e forno</span>
-            <strong>+R$ 30</strong>
-          </label>
-          <label class="check-row">
-            <span><input type="checkbox" class="addon" value="25" data-name="Janelas internas" /> Janelas internas</span>
-            <strong>+R$ 25</strong>
-          </label>
-        </div>
-      </div>
-
-      <hr style="border: none; border-top: 1px solid var(--border); margin: 16px 0;" />
-
-      <!-- Gateway de Pagamento e Dados Bancários -->
-      <div class="section-title">Pagamento (Gateway)</div>
-
-      <div class="pay-tabs">
-        <div class="pay-tab active" data-pay="cartao">Cartão / Dados Bancários</div>
-        <div class="pay-tab" data-pay="pix">Pix Instantâneo</div>
-      </div>
-
-      <div id="box-cartao">
-        <div class="field">
-          <label for="titular">Nome do titular (conforme banco/cartão)</label>
-          <input type="text" id="titular" placeholder="Nome impresso no cartão" />
-        </div>
-        <div class="field">
-          <label for="cpfTitular">CPF do titular</label>
-          <input type="text" id="cpfTitular" placeholder="000.000.000-00" maxlength="14" />
-        </div>
-        <div class="field">
-          <label for="numeroCartao">Número do cartão</label>
-          <input type="text" id="numeroCartao" placeholder="0000 0000 0000 0000" maxlength="19" inputmode="numeric" />
-        </div>
         <div class="row-2">
           <div class="field">
-            <label for="validade">Validade (MM/AA)</label>
-            <input type="text" id="validade" placeholder="12/28" maxlength="5" inputmode="numeric" />
+            <label for="imovel">Tamanho do imóvel</label>
+            <select id="imovel" name="imovel">
+              <option value="160" data-horas="4">Studio / 1 quarto (4h)</option>
+              <option value="210" data-horas="6" selected>2 quartos / 2 banh. (6h)</option>
+              <option value="270" data-horas="8">3+ quartos / Casa (8h)</option>
+            </select>
           </div>
           <div class="field">
-            <label for="cvv">CVV</label>
-            <input type="password" id="cvv" placeholder="123" maxlength="4" inputmode="numeric" />
+            <label for="tipoLimpeza">Tipo de limpeza</label>
+            <select id="tipoLimpeza" name="tipoLimpeza">
+              <option value="0" data-label="Padrão">Padrão</option>
+              <option value="65" data-label="Pesada">Pesada (+R$ 65)</option>
+              <option value="110" data-label="Pós-obra">Pós-obra (+R$ 110)</option>
+            </select>
           </div>
         </div>
+
+        <div class="field">
+          <label>Serviços adicionais</label>
+          <div class="addons">
+            <label class="check-row">
+              <span><input type="checkbox" class="addon" value="35" data-name="Passar roupas" /> Passar roupas</span>
+              <strong>+R$ 35</strong>
+            </label>
+            <label class="check-row">
+              <span><input type="checkbox" class="addon" value="30" data-name="Geladeira e forno" /> Geladeira e forno</span>
+              <strong>+R$ 30</strong>
+            </label>
+            <label class="check-row">
+              <span><input type="checkbox" class="addon" value="25" data-name="Janelas internas" /> Janelas internas</span>
+              <strong>+R$ 25</strong>
+            </label>
+          </div>
+        </div>
+
+        <div class="step-nav">
+          <button type="button" class="btn-step-next" id="btnToStep2">Continuar para Dados Pessoais →</button>
+        </div>
+      </div>
+
+      <!-- ETAPA 2: DADOS PESSOAIS -->
+      <div id="bookingStep2" class="hidden">
+        <div class="section-title">2. Seus Dados Pessoais</div>
+
+        <div class="field">
+          <label for="nome">Nome completo</label>
+          <input type="text" id="nome" name="nome" placeholder="Ex.: Mariana Silva" required />
+        </div>
+
         <div class="row-2">
           <div class="field">
-            <label for="banco">Banco emissor (opcional)</label>
-            <input type="text" id="banco" placeholder="Ex.: Nubank, Itaú" />
+            <label for="telefone">WhatsApp</label>
+            <input type="tel" id="telefone" name="telefone" placeholder="(19) 99999-9999" required />
+          </div>
+          <div class="field">
+            <label for="cpfTitular">CPF (para acesso à Minha Área)</label>
+            <input type="text" id="cpfTitular" placeholder="000.000.000-00" maxlength="14" inputmode="numeric" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="endereco">Endereço completo do atendimento</label>
+          <input type="text" id="endereco" name="endereco" placeholder="Rua, número, bairro e referência" required />
+        </div>
+
+        <div class="step-nav">
+          <button type="button" class="btn-step-back" id="btnBackToStep1">← Voltar</button>
+          <button type="button" class="btn-step-next" id="btnToStep3">Continuar para Pagamento →</button>
+        </div>
+      </div>
+
+      <!-- ETAPA 3: PAGAMENTO (SÓ APARECE AQUI) -->
+      <div id="bookingStep3" class="hidden">
+        <div class="section-title">3. Pagamento Seguro</div>
+
+        <div class="pay-tabs">
+          <div class="pay-tab active" data-pay="cartao">Cartão de Crédito</div>
+          <div class="pay-tab" data-pay="pix">Pix Instantâneo</div>
+        </div>
+
+        <div id="box-cartao">
+          <div class="field">
+            <label for="titular">Nome impresso no cartão</label>
+            <input type="text" id="titular" placeholder="Nome como está no cartão" />
+          </div>
+          <div class="field">
+            <label for="numeroCartao">Número do cartão</label>
+            <input type="text" id="numeroCartao" placeholder="0000 0000 0000 0000" maxlength="19" inputmode="numeric" />
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="validade">Validade (MM/AA)</label>
+              <input type="text" id="validade" placeholder="12/28" maxlength="5" inputmode="numeric" />
+            </div>
+            <div class="field">
+              <label for="cvv">CVV</label>
+              <input type="password" id="cvv" placeholder="123" maxlength="4" inputmode="numeric" />
+            </div>
           </div>
           <div class="field">
             <label for="parcelas">Parcelamento</label>
@@ -1091,12 +1187,45 @@
             </select>
           </div>
         </div>
-      </div>
 
-      <div id="box-pix" class="hidden">
-        <p style="font-size: 0.85rem; color: var(--muted);">
-          Ao confirmar, geramos a cobrança Pix via gateway e registramos o pedido na planilha para liberação imediata após o pagamento.
-        </p>
+        <div id="box-pix" class="hidden">
+          <p style="font-size: 0.85rem; color: var(--muted);">
+            Ao confirmar, geramos a cobrança Pix e registramos seu saldo na <strong>Minha Área</strong>.
+          </p>
+        </div>
+
+        <div id="pixCheckoutBox" class="hidden" style="margin-top: 12px; padding: 14px; border: 1px solid #5eead4; border-radius: 12px; background: #f0fdfa;">
+  <div style="font-weight: 800; color: var(--primary-dark); margin-bottom: 6px;">
+    Pague via Pix para liberar seu agendamento
+  </div>
+  <p style="font-size: 0.82rem; color: var(--muted); margin-bottom: 10px;">
+    Copie o código abaixo, pague no app do seu banco e depois clique em <strong>Verificar Pagamento</strong>.
+  </p>
+
+  <div id="pixQrContainer" class="hidden" style="text-align: center; margin-bottom: 10px;">
+    <img id="pixQrImg" src="" alt="QR Code Pix" style="width: 170px; height: 170px; border-radius: 10px; border: 1px solid var(--border); background: #fff; padding: 6px;" />
+  </div>
+
+  <div class="field" style="margin-bottom: 8px;">
+    <label for="pixCopiaEColaInput">Pix Copia e Cola</label>
+    <textarea id="pixCopiaEColaInput" rows="3" readonly style="font-size: 0.78rem; background: #fff;"></textarea>
+  </div>
+
+  <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+      <button type="button" class="btn-outline" id="btnCopiarPix" style="flex: 1;">
+        Copiar Código Pix
+      </button>
+      <button type="button" class="btn-primary" id="btnVerificarPix" style="flex: 1.4;">
+        Verificar Pagamento e Liberar
+      </button>
+    </div>
+    <div id="pixStatusMsg" class="feedback hidden"></div>
+  </div>
+
+        <div class="step-nav">
+          <button type="button" class="btn-step-back" id="btnBackToStep2">← Voltar</button>
+          <button type="submit" class="btn-step-next" id="btnConfirmar">Finalizar e Ir para Minha Área</button>
+        </div>
       </div>
 
       <div id="feedback" class="feedback hidden"></div>
@@ -1133,16 +1262,18 @@
     </div>
   </div>
 
-  <script>
+<script>
     // =========================================================================
-    // CONFIGURAÇÕES DE INTEGRAÇÃO (SUBSTITUA PELOS SEUS ENDPOINTS REAIS)
+    // CONFIGURAÇÕES DE INTEGRAÇÃO
     // =========================================================================
     const CONFIG = {
-      GOOGLE_SHEETS_WEBHOOK_URL: "https://script.google.com/macros/s/AKfycbwY0McWM4YOhaHcsdPxjHBAT_hh1ZXdRgLWdTZC6auz40_8sJHz_hBKx-eb1X9MdGCC/exec",
+      GOOGLE_SHEETS_WEBHOOK_URL: "https://script.google.com/macros/s/AKfycbyl4COwJ1JneX_UTdFg45rsiOYoV3X0UswYgGdyYhXv8sahmneelcvZB1103Ajl4Vp-/exec",
       GATEWAY_ENDPOINT_URL: "https://api.seudominio.com.br/v1/pagamentos/cobrar"
     };
 
     const IFRAME_TARGET_HTML = "minha-area.html";
+    const REDIRECT_DONE_KEY = "larlimpo_iframe_entry_redirected";
+    const CLIENT_SESSION_KEY = "larlimpo_cliente_sessao";
 
     // Estado da aplicação
     const state = {
@@ -1150,8 +1281,45 @@
       plan: "avulsa",
       discount: 0,
       paymentMethod: "cartao",
+      currentStep: 1,
       apkContext: {}
     };
+
+    let pendingPixOrder = null;
+
+    // Referências principais do DOM
+    const form = document.getElementById("form-agendamento");
+    const feedbackEl = document.getElementById("feedback");
+    const btnConfirmar = document.getElementById("btnConfirmar");
+    const stickySubmitBtn = document.querySelector(".sticky-checkout button");
+    const minhaAreaEl = document.getElementById("minha-area");
+    const baixarAppEl = document.getElementById("baixar-app");
+    const statusNotifEl = document.getElementById("statusNotificacao");
+    const btnSolicitarNotif = document.getElementById("btnSolicitarNotif");
+    const areaUsuarioNomeEl = document.getElementById("areaUsuarioNome");
+
+    function onlyDigits(v) {
+      return String(v || "").replace(/\D/g, "");
+    }
+
+    function formatBRL(val) {
+      return (Number(val) || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function showFeedback(msg, type) {
+      if (!feedbackEl) return;
+      feedbackEl.textContent = msg;
+      feedbackEl.className = `feedback ${type}`;
+      feedbackEl.classList.remove("hidden");
+    }
+
+    function setPixStatus(msg, type) {
+      const el = document.getElementById("pixStatusMsg");
+      if (!el) return;
+      el.textContent = msg;
+      el.className = `feedback ${type}`;
+      el.classList.remove("hidden");
+    }
 
     function isRunningInIframe() {
       try {
@@ -1176,6 +1344,7 @@
     let currentSlide = 0;
 
     function goToSlide(index) {
+      if (!carouselTrack || !totalSlides) return;
       currentSlide = (index + totalSlides) % totalSlides;
       carouselTrack.style.transform = `translateX(-${currentSlide * 100}%)`;
       carouselDots.forEach((dot, i) => {
@@ -1189,35 +1358,29 @@
       });
     });
 
-    setInterval(() => {
-      goToSlide(currentSlide + 1);
-    }, 3000);
+    if (totalSlides > 0) {
+      setInterval(() => {
+        goToSlide(currentSlide + 1);
+      }, 3000);
+    }
 
     // =========================================================================
     // 1. PONTE COM O APK / IFRAME (postMessage)
     // =========================================================================
-    const minhaAreaEl = document.getElementById("minha-area");
-    const baixarAppEl = document.getElementById("baixar-app");
-    const statusNotifEl = document.getElementById("statusNotificacao");
-    const btnSolicitarNotif = document.getElementById("btnSolicitarNotif");
-    const areaUsuarioNomeEl = document.getElementById("areaUsuarioNome");
-
     window.addEventListener("message", (event) => {
       const data = event.data;
       if (!data || typeof data !== "object") return;
 
       if (data.type === "APK_USER_CONTEXT") {
         state.apkContext = data.payload || {};
+        const nomeInput = document.getElementById("nome");
+        const telInput = document.getElementById("telefone");
         if (data.payload?.nome) {
-          if (!document.getElementById("nome").value) {
-            document.getElementById("nome").value = data.payload.nome;
-          }
-          if (areaUsuarioNomeEl) {
-            areaUsuarioNomeEl.textContent = data.payload.nome;
-          }
+          if (nomeInput && !nomeInput.value) nomeInput.value = data.payload.nome;
+          if (areaUsuarioNomeEl) areaUsuarioNomeEl.textContent = data.payload.nome;
         }
-        if (data.payload?.telefone && !document.getElementById("telefone").value) {
-          document.getElementById("telefone").value = data.payload.telefone;
+        if (data.payload?.telefone && telInput && !telInput.value) {
+          telInput.value = data.payload.telefone;
         }
       }
     });
@@ -1234,14 +1397,10 @@
     const valorTotalEl = document.getElementById("valorTotal");
     const resumoHorasEl = document.getElementById("resumoHoras");
 
-    function formatBRL(val) {
-      return val.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-    }
-
     function calcularTotal() {
-      const baseImovel = Number(imovelEl.value) || 0;
-      const horas = Number(imovelEl.selectedOptions[0].dataset.horas) || 4;
-      const extraLimpeza = Number(tipoLimpezaEl.value) || 0;
+      const baseImovel = Number(imovelEl?.value) || 0;
+      const horas = Number(imovelEl?.selectedOptions?.[0]?.dataset?.horas) || 4;
+      const extraLimpeza = Number(tipoLimpezaEl?.value) || 0;
 
       let extras = extraLimpeza;
       addonEls.forEach((chk) => {
@@ -1252,30 +1411,155 @@
       const valorDiaria = subtotal * (1 - state.discount);
       const total = valorDiaria * state.diarias;
 
-      valorTotalEl.textContent = formatBRL(total);
+      if (valorTotalEl) valorTotalEl.textContent = formatBRL(total);
       const nomePlano = state.plan.charAt(0).toUpperCase() + state.plan.slice(1);
-      resumoHorasEl.textContent = `${horas}h/diária • ${nomePlano} (${state.diarias}x)`;
+      if (resumoHorasEl) resumoHorasEl.textContent = `${horas}h/diária • ${nomePlano} (${state.diarias}x)`;
 
       return { total, valorDiaria, horas, extras };
     }
 
-    imovelEl.addEventListener("change", calcularTotal);
-    tipoLimpezaEl.addEventListener("change", calcularTotal);
+    imovelEl?.addEventListener("change", calcularTotal);
+    tipoLimpezaEl?.addEventListener("change", calcularTotal);
     addonEls.forEach((chk) => chk.addEventListener("change", calcularTotal));
+
+    function sincronizarSelecaoPlano(planName, discountVal, diariasVal) {
+      state.plan = planName;
+      state.discount = Number(discountVal) || 0;
+      state.diarias = Number(diariasVal) || 1;
+
+      planEls.forEach((p) => {
+        p.classList.toggle("active", p.dataset.plan === planName);
+      });
+      calcularTotal();
+    }
 
     planEls.forEach((el) => {
       el.addEventListener("click", () => {
-        planEls.forEach((p) => p.classList.remove("active"));
-        el.classList.add("active");
-        state.plan = el.dataset.plan;
-        state.discount = Number(el.dataset.discount) || 0;
-        state.diarias = Number(el.dataset.diarias) || 1;
-        calcularTotal();
+        sincronizarSelecaoPlano(el.dataset.plan, el.dataset.discount, el.dataset.diarias);
       });
     });
 
     // =========================================================================
-    // 3. ALTERNÂNCIA DE MÉTODO DE PAGAMENTO
+    // 3. CONTROLE PROGRESSIVO DE ETAPAS (AGENDAR -> DADOS PESSOAIS -> PAGAMENTO)
+    // =========================================================================
+    const bookingStep1 = document.getElementById("bookingStep1");
+    const bookingStep2 = document.getElementById("bookingStep2");
+    const bookingStep3 = document.getElementById("bookingStep3");
+    const indStep1 = document.getElementById("indStep1");
+    const indStep2 = document.getElementById("indStep2");
+    const indStep3 = document.getElementById("indStep3");
+
+    function atualizarBotaoFixo() {
+      if (!stickySubmitBtn) return;
+      if (!form || form.classList.contains("hidden")) {
+        stickySubmitBtn.textContent = "Agendar Agora";
+      } else if (state.currentStep === 1) {
+        stickySubmitBtn.textContent = "Continuar →";
+      } else if (state.currentStep === 2) {
+        stickySubmitBtn.textContent = "Ir para Pagamento →";
+      } else {
+        stickySubmitBtn.textContent = "Confirmar Pedido";
+      }
+    }
+
+    function abrirFormularioEtapa(stepNum = 1, shouldScroll = true) {
+      if (!form) return;
+      state.currentStep = stepNum;
+      form.classList.remove("hidden");
+      feedbackEl?.classList.add("hidden");
+
+      bookingStep1?.classList.toggle("hidden", stepNum !== 1);
+      bookingStep2?.classList.toggle("hidden", stepNum !== 2);
+      bookingStep3?.classList.toggle("hidden", stepNum !== 3);
+
+      if (indStep1) indStep1.className = "step-pill" + (stepNum === 1 ? " active" : " done");
+      if (indStep2) indStep2.className = "step-pill" + (stepNum === 2 ? " active" : (stepNum > 2 ? " done" : ""));
+      if (indStep3) indStep3.className = "step-pill" + (stepNum === 3 ? " active" : "");
+
+      atualizarBotaoFixo();
+      if (shouldScroll) {
+        form.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function validarEtapa1() {
+      const dataVal = document.getElementById("dataServico")?.value;
+      if (!dataVal) {
+        showFeedback("Escolha a data desejada antes de continuar.", "err");
+        return false;
+      }
+      return true;
+    }
+
+    function validarEtapa2() {
+      const nome = document.getElementById("nome")?.value.trim() || "";
+      const tel = onlyDigits(document.getElementById("telefone")?.value);
+      const cpf = onlyDigits(document.getElementById("cpfTitular")?.value);
+      const end = document.getElementById("endereco")?.value.trim() || "";
+
+      if (!nome || tel.length < 10 || cpf.length !== 11 || !end) {
+        showFeedback("Preencha nome completo, WhatsApp, CPF (11 dígitos) e endereço.", "err");
+        return false;
+      }
+
+      const titularInput = document.getElementById("titular");
+      if (titularInput && !titularInput.value.trim()) {
+        titularInput.value = nome;
+      }
+      return true;
+    }
+
+    document.querySelectorAll('a[href="#form-agendamento"]').forEach((link) => {
+      link.addEventListener("click", (e) => {
+        e.preventDefault();
+        abrirFormularioEtapa(1, true);
+      });
+    });
+
+    if (stickySubmitBtn) {
+      stickySubmitBtn.setAttribute("type", "button");
+      stickySubmitBtn.removeAttribute("form");
+      stickySubmitBtn.addEventListener("click", () => {
+        if (!form || form.classList.contains("hidden")) {
+          abrirFormularioEtapa(1, true);
+          return;
+        }
+        if (state.currentStep === 1) {
+          if (validarEtapa1()) abrirFormularioEtapa(2, true);
+          return;
+        }
+        if (state.currentStep === 2) {
+          if (validarEtapa2()) abrirFormularioEtapa(3, true);
+          return;
+        }
+        if (state.currentStep === 3 && form) {
+          form.requestSubmit();
+        }
+      });
+    }
+
+    document.getElementById("cpfTitular")?.addEventListener("input", (e) => {
+      let v = onlyDigits(e.target.value).slice(0, 11);
+      v = v.replace(/(\d{3})(\d)/, "$1.$2");
+      v = v.replace(/(\d{3})(\d)/, "$1.$2");
+      v = v.replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+      e.target.value = v;
+    });
+
+    document.getElementById("btnToStep2")?.addEventListener("click", () => {
+      if (validarEtapa1()) abrirFormularioEtapa(2, true);
+    });
+
+    document.getElementById("btnBackToStep1")?.addEventListener("click", () => abrirFormularioEtapa(1, true));
+
+    document.getElementById("btnToStep3")?.addEventListener("click", () => {
+      if (validarEtapa2()) abrirFormularioEtapa(3, true);
+    });
+
+    document.getElementById("btnBackToStep2")?.addEventListener("click", () => abrirFormularioEtapa(2, true));
+
+    // =========================================================================
+    // 4. MÉTODO DE PAGAMENTO, GATEWAY, PIX E GOOGLE PLANILHAS
     // =========================================================================
     const payTabs = document.querySelectorAll(".pay-tab");
     const boxCartao = document.getElementById("box-cartao");
@@ -1288,168 +1572,319 @@
         state.paymentMethod = tab.dataset.pay;
 
         if (state.paymentMethod === "cartao") {
-          boxCartao.classList.remove("hidden");
-          boxPix.classList.add("hidden");
+          boxCartao?.classList.remove("hidden");
+          boxPix?.classList.add("hidden");
+          document.getElementById("pixCheckoutBox")?.classList.add("hidden");
         } else {
-          boxCartao.classList.add("hidden");
-          boxPix.classList.remove("hidden");
+          boxCartao?.classList.add("hidden");
+          boxPix?.classList.remove("hidden");
         }
       });
     });
 
-    document.getElementById("numeroCartao").addEventListener("input", (e) => {
-      let v = e.target.value.replace(/\D/g, "").slice(0, 16);
+    document.getElementById("numeroCartao")?.addEventListener("input", (e) => {
+      let v = onlyDigits(e.target.value).slice(0, 16);
       v = v.replace(/(\d{4})(?=\d)/g, "$1 ");
       e.target.value = v;
     });
 
-    document.getElementById("validade").addEventListener("input", (e) => {
-      let v = e.target.value.replace(/\D/g, "").slice(0, 4);
+    document.getElementById("validade")?.addEventListener("input", (e) => {
+      let v = onlyDigits(e.target.value).slice(0, 4);
       if (v.length >= 3) v = v.slice(0, 2) + "/" + v.slice(2);
       e.target.value = v;
     });
 
-    // =========================================================================
-    // 4. CONEXÃO COM GATEWAY DE PAGAMENTO + GOOGLE PLANILHAS
-    // =========================================================================
     async function processarGateway(payloadCobranca) {
-      await new Promise((r) => setTimeout(r, 700));
-      const ultimos4 = (payloadCobranca.cartao?.numero || "").replace(/\D/g, "").slice(-4) || "PIX";
-      return {
-        status: "APROVADO_SIMULADO",
-        transactionId: "GW_" + Date.now(),
-        cardToken: state.paymentMethod === "cartao" ? "tok_sandbox_" + ultimos4 : null
-      };
+      if (!CONFIG.GOOGLE_SHEETS_WEBHOOK_URL || CONFIG.GOOGLE_SHEETS_WEBHOOK_URL.includes("SEU_DEPLOYMENT_ID")) {
+        await new Promise((r) => setTimeout(r, 500));
+        const ultimos4 = onlyDigits(payloadCobranca.cartao?.numero).slice(-4) || "PIX";
+        return {
+          ok: true,
+          status: "APROVADO_SIMULADO",
+          transactionId: "GW_" + Date.now(),
+          cardToken: state.paymentMethod === "cartao" ? "tok_sandbox_" + ultimos4 : null
+        };
+      }
+
+      const res = await fetch(CONFIG.GOOGLE_SHEETS_WEBHOOK_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          action: "processar_pagamento",
+          ...payloadCobranca
+        })
+      });
+
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || "Não foi possível processar o pagamento.");
+      }
+
+      return data;
     }
 
     async function salvarNaGooglePlanilha(registro) {
-      if (CONFIG.GOOGLE_SHEETS_WEBHOOK_URL.includes("SEU_DEPLOYMENT_ID")) {
+      if (!CONFIG.GOOGLE_SHEETS_WEBHOOK_URL || CONFIG.GOOGLE_SHEETS_WEBHOOK_URL.includes("SEU_DEPLOYMENT_ID")) {
         console.warn("Configure GOOGLE_SHEETS_WEBHOOK_URL antes de ir para produção.", registro);
-        return { sheetSaved: "MOCK_LOCAL" };
+        return { ok: false, mock: true };
       }
 
-      await fetch(CONFIG.GOOGLE_SHEETS_WEBHOOK_URL, {
+      const res = await fetch(CONFIG.GOOGLE_SHEETS_WEBHOOK_URL, {
         method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(registro)
       });
-
-      return { sheetSaved: "ENVIADO" };
+      return await res.json();
     }
 
-    const form = document.getElementById("form-agendamento");
-    const feedbackEl = document.getElementById("feedback");
-    const btnConfirmar = document.getElementById("btnConfirmar");
+    async function finalizarPedidoAposPagamento(pedido, transactionId) {
+      const sheetRes = await salvarNaGooglePlanilha({
+        ...pedido.registroPlanilha,
+        transaction_id: transactionId || ""
+      });
+      if (sheetRes && sheetRes.ok === false) {
+        throw new Error(sheetRes.error || "Falha ao registrar na planilha.");
+      }
 
-    function showFeedback(msg, type) {
-      feedbackEl.textContent = msg;
-      feedbackEl.className = `feedback ${type}`;
-      feedbackEl.classList.remove("hidden");
-    }
+      const cpfDigits = onlyDigits(pedido.cpfTitular);
+      const telDigits = onlyDigits(pedido.clienteTelefone);
+      if (cpfDigits && telDigits && !CONFIG.GOOGLE_SHEETS_WEBHOOK_URL.includes("SEU_DEPLOYMENT_ID")) {
+        const loginUrl = `${CONFIG.GOOGLE_SHEETS_WEBHOOK_URL}?action=login&cpf=${encodeURIComponent(cpfDigits)}&telefone=${encodeURIComponent(telDigits)}`;
+        const loginRes = await fetch(loginUrl);
+        const loginData = await loginRes.json();
 
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      feedbackEl.classList.add("hidden");
-
-      const { total, valorDiaria } = calcularTotal();
-
-      if (state.paymentMethod === "cartao") {
-        const numLimpo = document.getElementById("numeroCartao").value.replace(/\D/g, "");
-        const val = document.getElementById("validade").value.trim();
-        const cvv = document.getElementById("cvv").value.trim();
-        if (numLimpo.length < 13 || !/^\d{2}\/\d{2}$/.test(val) || cvv.length < 3) {
-          showFeedback("Confira os dados do cartão (número, validade e CVV).", "err");
-          return;
+        if (loginData.ok && loginData.user) {
+          localStorage.setItem(CLIENT_SESSION_KEY, JSON.stringify({
+            user: loginData.user,
+            agendamentos: loginData.agendamentos
+          }));
         }
       }
 
-      btnConfirmar.disabled = true;
-      btnConfirmar.textContent = "Processando...";
+      notifyApk("BOOKING_CREATED", {
+        transactionId: transactionId,
+        valorTotal: pedido.registroPlanilha.valor_pago,
+        modalidade: pedido.registroPlanilha.modalidade_contratada
+      });
 
+      showFeedback("Pagamento confirmado! Liberando agendamento...", "ok");
+      setTimeout(() => {
+        window.location.href = IFRAME_TARGET_HTML;
+      }, 700);
+    }
+
+    document.getElementById("btnCopiarPix")?.addEventListener("click", async () => {
+      const txt = document.getElementById("pixCopiaEColaInput")?.value || "";
+      if (!txt) return;
       try {
-        const clienteNome = document.getElementById("nome").value.trim();
-        const clienteTelefone = document.getElementById("telefone").value.trim();
-        const cpfTitular = document.getElementById("cpfTitular").value.trim();
-
-        const cobrancaPayload = {
-          valor: Number(total.toFixed(2)),
-          moeda: "BRL",
-          metodo: state.paymentMethod,
-          parcelas: Number(document.getElementById("parcelas").value || 1),
-          cliente: {
-            nome: clienteNome,
-            telefone: clienteTelefone,
-            cpfTitular: cpfTitular,
-            banco: document.getElementById("banco").value.trim()
-          },
-          cartao: state.paymentMethod === "cartao" ? {
-            titular: document.getElementById("titular").value.trim(),
-            numero: document.getElementById("numeroCartao").value.trim(),
-            validade: document.getElementById("validade").value.trim(),
-            cvv: document.getElementById("cvv").value.trim()
-          } : null
-        };
-
-        const gatewayRes = await processarGateway(cobrancaPayload);
-
-        // Envia apenas os dados não sensíveis alinhados à estrutura da planilha
-        const registroPlanilha = {
-          action: "criar_agendamento",
-          nome: clienteNome,
-          cpf: cpfTitular,
-          telefone: clienteTelefone,
-          modalidade_contratada: state.plan.charAt(0).toUpperCase() + state.plan.slice(1),
-          valor_pago: Number(total.toFixed(2)),
-          valor_diaria: Number(valorDiaria.toFixed(2)),
-          data_servico: document.getElementById("dataServico").value,
-          endereco: document.getElementById("endereco").value.trim(),
-          foto: state.apkContext.foto || ""
-        };
-
-        await salvarNaGooglePlanilha(registroPlanilha);
-
-        showFeedback(
-          `Pedido confirmado! Código ${gatewayRes.transactionId} • Total ${formatBRL(total)}.`,
-          "ok"
-        );
-
-        notifyApk("BOOKING_CREATED", {
-          transactionId: gatewayRes.transactionId,
-          valorTotal: Number(total.toFixed(2)),
-          modalidade: registroPlanilha.modalidade_contratada
-        });
-      } catch (err) {
-        showFeedback("Não foi possível concluir o pedido. Tente novamente.", "err");
-      } finally {
-        btnConfirmar.disabled = false;
-        btnConfirmar.textContent = "Confirmar Pedido";
+        await navigator.clipboard.writeText(txt);
+        setPixStatus("Código Pix copiado!", "ok");
+      } catch (e) {
+        const inp = document.getElementById("pixCopiaEColaInput");
+        inp?.select();
+        document.execCommand("copy");
+        setPixStatus("Código Pix selecionado/copiado!", "ok");
       }
     });
 
+    document.getElementById("btnVerificarPix")?.addEventListener("click", async () => {
+      if (!pendingPixOrder || !pendingPixOrder.transactionId) {
+        setPixStatus("Nenhuma cobrança Pix pendente.", "err");
+        return;
+      }
+
+      const btnVer = document.getElementById("btnVerificarPix");
+      if (btnVer) {
+        btnVer.disabled = true;
+        btnVer.textContent = "Verificando...";
+      }
+
+      try {
+        const res = await fetch(CONFIG.GOOGLE_SHEETS_WEBHOOK_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "verificar_pagamento",
+            transactionId: pendingPixOrder.transactionId
+          })
+        });
+        const data = await res.json();
+
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || "Falha ao consultar pagamento.");
+        }
+
+        if (!data.pago) {
+          setPixStatus(`Pagamento ainda não confirmado (status: ${data.status || "PENDING"}). Conclua o pagamento e tente novamente.`, "err");
+          return;
+        }
+
+        await finalizarPedidoAposPagamento(pendingPixOrder, pendingPixOrder.transactionId);
+      } catch (err) {
+        setPixStatus(err?.message || "Erro ao verificar pagamento.", "err");
+      } finally {
+        if (btnVer) {
+          btnVer.disabled = false;
+          btnVer.textContent = "Verificar Pagamento e Liberar";
+        }
+      }
+    });
+
+    if (form) {
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        feedbackEl?.classList.add("hidden");
+        document.getElementById("pixCheckoutBox")?.classList.add("hidden");
+
+        if (!validarEtapa1()) {
+          abrirFormularioEtapa(1, true);
+          return;
+        }
+        if (!validarEtapa2()) {
+          abrirFormularioEtapa(2, true);
+          return;
+        }
+
+        const { total, valorDiaria } = calcularTotal();
+
+        if (state.paymentMethod === "cartao") {
+          const numLimpo = onlyDigits(document.getElementById("numeroCartao")?.value);
+          const val = document.getElementById("validade")?.value.trim() || "";
+          const cvv = document.getElementById("cvv")?.value.trim() || "";
+          if (numLimpo.length < 13 || !/^\d{2}\/\d{2}$/.test(val) || cvv.length < 3) {
+            showFeedback("Confira os dados do cartão (número, validade e CVV).", "err");
+            return;
+          }
+        }
+
+        const textoOriginalBotao = btnConfirmar?.textContent || "Finalizar e Ir para Minha Área";
+        if (btnConfirmar) {
+          btnConfirmar.disabled = true;
+          btnConfirmar.textContent = "Processando...";
+        }
+        if (stickySubmitBtn) {
+          stickySubmitBtn.disabled = true;
+          stickySubmitBtn.textContent = "Processando...";
+        }
+
+        try {
+          const clienteNome = document.getElementById("nome")?.value.trim() || "";
+          const clienteTelefone = document.getElementById("telefone")?.value.trim() || "";
+          const cpfTitular = document.getElementById("cpfTitular")?.value.trim() || "";
+          const modalidadeTexto = state.plan.charAt(0).toUpperCase() + state.plan.slice(1);
+
+          const gatewayRes = await processarGateway({
+            valor: Number(total.toFixed(2)),
+            metodo: state.paymentMethod,
+            parcelas: Number(document.getElementById("parcelas")?.value || 1),
+            modalidade_contratada: modalidadeTexto,
+            cliente: {
+              nome: clienteNome,
+              cpf: cpfTitular,
+              telefone: clienteTelefone
+            },
+            cartao: state.paymentMethod === "cartao" ? {
+              titular: document.getElementById("titular")?.value.trim() || clienteNome,
+              numero: document.getElementById("numeroCartao")?.value.trim() || "",
+              validade: document.getElementById("validade")?.value.trim() || "",
+              cvv: document.getElementById("cvv")?.value.trim() || ""
+            } : null
+          });
+
+          const pedidoPreparado = {
+            cpfTitular,
+            clienteTelefone,
+            transactionId: gatewayRes.transactionId,
+            registroPlanilha: {
+              action: "criar_agendamento",
+              nome: clienteNome,
+              cpf: cpfTitular,
+              telefone: clienteTelefone,
+              modalidade_contratada: modalidadeTexto,
+              valor_pago: Number(total.toFixed(2)),
+              valor_diaria: Number(valorDiaria.toFixed(2)),
+              data_servico: document.getElementById("dataServico")?.value || "",
+              endereco: document.getElementById("endereco")?.value.trim() || "",
+              foto: state.apkContext.foto || ""
+            }
+          };
+
+          const statusGw = String(gatewayRes.status || "").toUpperCase();
+          const jaPago = ["RECEIVED", "CONFIRMED", "RECEIVED_IN_CASH", "APROVADO_SIMULADO"].indexOf(statusGw) >= 0;
+
+          if (state.paymentMethod === "pix" && !jaPago) {
+            pendingPixOrder = pedidoPreparado;
+            const copiaInput = document.getElementById("pixCopiaEColaInput");
+            const qrWrap = document.getElementById("pixQrContainer");
+            const qrImg = document.getElementById("pixQrImg");
+
+            if (copiaInput) {
+              copiaInput.value = gatewayRes.pixCopiaECola || gatewayRes.invoiceUrl || "";
+            }
+            if (gatewayRes.pixQrCodeBase64 && qrWrap && qrImg) {
+              qrImg.src = "data:image/png;base64," + gatewayRes.pixQrCodeBase64;
+              qrWrap.classList.remove("hidden");
+            } else {
+              qrWrap?.classList.add("hidden");
+            }
+
+            document.getElementById("pixCheckoutBox")?.classList.remove("hidden");
+            setPixStatus("Pix gerado! Efetue o pagamento e clique em Verificar Pagamento e Liberar.", "ok");
+
+            if (btnConfirmar) {
+              btnConfirmar.disabled = false;
+              btnConfirmar.textContent = textoOriginalBotao;
+            }
+            if (stickySubmitBtn) {
+              stickySubmitBtn.disabled = false;
+              atualizarBotaoFixo();
+            }
+            return;
+          }
+
+          await finalizarPedidoAposPagamento(pedidoPreparado, gatewayRes.transactionId);
+        } catch (err) {
+          showFeedback(err?.message || "Não foi possível concluir o pedido. Tente novamente.", "err");
+          if (btnConfirmar) {
+            btnConfirmar.disabled = false;
+            btnConfirmar.textContent = textoOriginalBotao;
+          }
+          if (stickySubmitBtn) {
+            stickySubmitBtn.disabled = false;
+            atualizarBotaoFixo();
+          }
+        }
+      });
+    }
+
     calcularTotal();
+    atualizarBotaoFixo();
+
+    if (new URLSearchParams(window.location.search).get("view") === "booking") {
+      abrirFormularioEtapa(1, true);
+    }
 
     // =========================================================================
-    // MODO IFRAME, REDIRECIONAMENTO E NOTIFICAÇÕES
+    // 5. MODO IFRAME, REDIRECIONAMENTO INICIAL E NOTIFICAÇÕES
     // =========================================================================
     function atualizarStatusNotificacao() {
       if (!statusNotifEl) return;
       if (!("Notification" in window)) {
         statusNotifEl.textContent = "Não suportado neste WebView";
-        if (btnSolicitarNotif) btnSolicitarNotif.classList.add("hidden");
+        btnSolicitarNotif?.classList.add("hidden");
         return;
       }
 
       const perm = Notification.permission;
       if (perm === "granted") {
         statusNotifEl.textContent = "Ativadas";
-        if (btnSolicitarNotif) btnSolicitarNotif.classList.add("hidden");
+        btnSolicitarNotif?.classList.add("hidden");
       } else if (perm === "denied") {
         statusNotifEl.textContent = "Bloqueadas nas configurações";
-        if (btnSolicitarNotif) btnSolicitarNotif.classList.add("hidden");
+        btnSolicitarNotif?.classList.add("hidden");
       } else {
         statusNotifEl.textContent = "Pendente";
-        if (btnSolicitarNotif) btnSolicitarNotif.classList.remove("hidden");
+        btnSolicitarNotif?.classList.remove("hidden");
       }
     }
 
@@ -1485,15 +1920,15 @@
       const inIframe = isRunningInIframe();
 
       if (inIframe) {
-        if (minhaAreaEl) minhaAreaEl.classList.remove("hidden");
-        if (baixarAppEl) baixarAppEl.classList.add("hidden");
+        minhaAreaEl?.classList.remove("hidden");
+        baixarAppEl?.classList.add("hidden");
 
         atualizarStatusNotificacao();
         notifyApk("IFRAME_APP_MODE_ACTIVE", { hasMinhaArea: true });
         solicitarPermissaoNotificacao(true);
       } else {
-        if (minhaAreaEl) minhaAreaEl.classList.add("hidden");
-        if (baixarAppEl) baixarAppEl.classList.remove("hidden");
+        minhaAreaEl?.classList.add("hidden");
+        baixarAppEl?.classList.remove("hidden");
       }
     }
 
@@ -1503,6 +1938,9 @@
 
       const currentFile = window.location.pathname.split("/").pop() || "index.html";
       if (currentFile.toLowerCase() === IFRAME_TARGET_HTML.toLowerCase()) return;
+
+      if (sessionStorage.getItem(REDIRECT_DONE_KEY) === "1") return;
+      sessionStorage.setItem(REDIRECT_DONE_KEY, "1");
 
       notifyApk("IFRAME_REDIRECTING", {
         from: currentFile,
@@ -1514,17 +1952,15 @@
       window.location.replace(targetUrl.toString());
     }
 
-    if (btnSolicitarNotif) {
-      btnSolicitarNotif.addEventListener("click", () => {
-        solicitarPermissaoNotificacao(false);
-      });
-    }
+    btnSolicitarNotif?.addEventListener("click", () => {
+      solicitarPermissaoNotificacao(false);
+    });
 
     redirectIfInIframe();
     aplicarModoIframe();
 
     // =========================================================================
-    // CARROSSEL AUTOMÁTICO DE TESTEMUNHOS (FADE A CADA 4 SEGUNDOS)
+    // 6. CARROSSEL AUTOMÁTICO DE TESTEMUNHOS (FADE A CADA 4 SEGUNDOS)
     // =========================================================================
     const testimonialSlides = document.querySelectorAll(".testimonial-slide");
     const testimonialDots = document.querySelectorAll(".testimonial-dot");

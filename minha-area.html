@@ -116,7 +116,8 @@
       border-radius: 10px;
       font-size: 0.94rem;
       font-family: inherit;
-      background: #fff;
+      background: #ffffff;
+      color: var(--text);
     }
 
     input:focus, textarea:focus {
@@ -142,7 +143,7 @@
     }
 
     .btn-outline {
-      background: #fff;
+      background: #ffffff;
       color: var(--primary-dark);
       border: 1px solid var(--border);
       border-radius: 9px;
@@ -152,7 +153,6 @@
       cursor: pointer;
     }
 
-    /* Perfil */
     .profile-header {
       display: flex;
       align-items: center;
@@ -170,7 +170,6 @@
       flex-shrink: 0;
     }
 
-    /* Cards de Saldo (Total, Congelado, Livre) */
     .saldo-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -238,8 +237,7 @@
       color: var(--text);
     }
 
-    /* Agendamentos e Avaliação */
-    .ag-item {
+    .booking-item {
       border: 1px solid var(--border);
       border-radius: 11px;
       padding: 12px;
@@ -247,7 +245,7 @@
       background: #f8fafc;
     }
 
-    .ag-top {
+    .booking-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -255,24 +253,28 @@
       margin-bottom: 6px;
     }
 
-    .status-pill {
+    .status-badge {
       font-size: 0.7rem;
       font-weight: 800;
       padding: 3px 8px;
       border-radius: 999px;
     }
 
-    .status-pill.AGENDADO {
+    .status-badge.aberto {
       background: #fef3c7;
       color: #92400e;
     }
 
-    .status-pill.CONCLUIDO {
+    .status-badge.confirmado {
+      background: #ccfbf1;
+      color: var(--primary-dark);
+    }
+
+    .status-badge.concluido {
       background: #dcfce7;
       color: var(--success);
     }
 
-    /* Estrelas de Avaliação (1 a 5) */
     .stars-picker {
       display: flex;
       gap: 6px;
@@ -291,6 +293,139 @@
 
     .star-btn.active {
       color: var(--accent);
+    }
+
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .cal-month {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text);
+      text-transform: capitalize;
+    }
+
+    .cal-weekdays, .cal-days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      text-align: center;
+    }
+
+    .cal-weekday {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 4px 0;
+    }
+
+    .cal-day {
+      min-height: 44px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: #ffffff;
+      padding: 4px 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .cal-day.empty {
+      background: transparent;
+      border-color: transparent;
+      cursor: default;
+    }
+
+    .cal-day.has-event {
+      background: #f0fdfa;
+      border-color: #5eead4;
+      font-weight: 700;
+    }
+
+    .cal-event-pill {
+      width: 92%;
+      font-size: 0.62rem;
+      font-weight: 800;
+      padding: 1px 3px;
+      border-radius: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .cal-event-pill.aguardando {
+      background: #f59e0b;
+      color: #ffffff;
+    }
+
+    .event-frame-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .event-frame-backdrop.hidden {
+      display: none;
+    }
+
+    .event-frame {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.24);
+      padding: 18px;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    .event-frame-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .pro-card {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid #99f6e4;
+      background: #f0fdfa;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .pro-photo {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--primary);
+      background: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .pro-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
     }
 
     .feedback {
@@ -339,25 +474,24 @@
           <label for="loginTelefone">WhatsApp</label>
           <input type="tel" id="loginTelefone" placeholder="(19) 99999-9999" maxlength="15" inputmode="tel" required />
         </div>
-        <button type="submit" class="btn-primary" id="btnLogin">Entrar</button>
-        <div id="loginError" class="feedback err hidden"></div>
+        <button type="submit" class="btn-primary" id="btnLogin">Entrar na Minha Área</button>
+        <div id="loginFeedback" class="feedback err hidden"></div>
       </form>
     </section>
 
     <!-- ÁREA LOGADA -->
     <div id="loggedArea" class="hidden">
-      <!-- Dados e Saldos -->
       <section class="card">
         <div class="profile-header">
-          <img id="userFoto" class="profile-avatar" src="" alt="Foto do cliente" />
+          <img id="userAvatar" class="profile-avatar" src="" alt="Foto do cliente" />
           <div style="flex: 1;">
-            <div class="title" id="userNome" style="margin-bottom: 2px;">—</div>
+            <div class="title" id="userName" style="margin-bottom: 2px;">—</div>
             <div style="font-size: 0.74rem; color: var(--muted);" id="userId">ID: —</div>
           </div>
-          <button type="button" class="btn-outline" id="btnLogout">Sair</button>
+          <button type="button" class="btn-outline" id="btnAtualizar">Atualizar</button>
+          <button type="button" class="btn-outline" id="btnSair">Sair</button>
         </div>
 
-        <!-- Controle de Saldo em Reais -->
         <div class="saldo-grid">
           <div class="saldo-card">
             <span class="saldo-label">Valor Total</span>
@@ -380,7 +514,7 @@
           </div>
           <div class="info-row">
             <span class="info-label">Último Pagamento Efetuado</span>
-            <span class="info-val" id="userPagamento">—</span>
+            <span class="info-val" id="userUltimoPagamento">—</span>
           </div>
           <div class="info-row">
             <span class="info-label">CPF • WhatsApp</span>
@@ -393,33 +527,155 @@
         </div>
 
         <div style="display: flex; gap: 8px; margin-top: 14px;">
-          <a href="index.html?view=booking" class="btn-primary" style="text-align: center; text-decoration: none;">
+          <button type="button" class="btn-primary" id="btnAbrirAgendarAqui">
             + Agendar / Adicionar Saldo
-          </a>
+          </button>
         </div>
+
+        <!-- Painel de Agendamento em Etapas dentro da Minha Área -->
+        <section class="card hidden" id="areaBookingBox" style="margin-top: 14px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <div class="title" style="margin-bottom: 0;">Novo Agendamento</div>
+            <button type="button" class="btn-outline" id="btnFecharAgendarAqui">Fechar ✕</button>
+          </div>
+
+          <div id="stepBooking1">
+            <div class="field">
+              <label for="mDataServico">Data desejada</label>
+              <input type="date" id="mDataServico" required />
+            </div>
+            <div class="field">
+              <label for="mValorDiaria">Valor da diária (R$)</label>
+              <input type="number" id="mValorDiaria" value="210" min="50" step="5" required />
+            </div>
+            <button type="button" class="btn-primary" id="btnIrPasso2MinhaArea">Continuar para Dados Pessoais →</button>
+          </div>
+
+          <div id="stepBooking2" class="hidden">
+            <div class="field">
+              <label for="mNome">Nome completo</label>
+              <input type="text" id="mNome" required />
+            </div>
+            <div class="field">
+              <label for="mTelefone">WhatsApp</label>
+              <input type="tel" id="mTelefone" required />
+            </div>
+            <div class="field">
+              <label for="mEndereco">Endereço</label>
+              <input type="text" id="mEndereco" required />
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <button type="button" class="btn-outline" id="btnVoltarPasso1MinhaArea">← Voltar</button>
+              <button type="button" class="btn-primary" id="btnIrPasso3MinhaArea">Ir para Pagamento →</button>
+            </div>
+          </div>
+
+          <div id="stepBooking3" class="hidden">
+            <div class="field">
+              <label for="mTitular">Nome no cartão</label>
+              <input type="text" id="mTitular" placeholder="Nome impresso no cartão" />
+            </div>
+            <div class="field">
+              <label for="mCartao">Número do cartão</label>
+              <input type="text" id="mCartao" placeholder="0000 0000 0000 0000" maxlength="19" inputmode="numeric" />
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+              <div class="field">
+                <label for="mValidade">Validade (MM/AA)</label>
+                <input type="text" id="mValidade" placeholder="12/28" maxlength="5" inputmode="numeric" />
+              </div>
+              <div class="field">
+                <label for="mCvv">CVV</label>
+                <input type="password" id="mCvv" placeholder="123" maxlength="4" inputmode="numeric" />
+              </div>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <button type="button" class="btn-outline" id="btnVoltarPasso2MinhaArea">← Voltar</button>
+              <button type="button" class="btn-primary" id="btnConfirmarMinhaArea">Confirmar Agendamento</button>
+            </div>
+            <div id="mBookingFeedback" class="feedback hidden"></div>
+          </div>
+        </section>
       </section>
 
       <!-- Meus Atendimentos e Avaliação da Profissional -->
       <section class="card">
         <div class="title">Meus Atendimentos & Avaliações</div>
-        <p class="subtitle">Acompanhe diárias marcadas (saldo congelado) e avalie a profissional após o atendimento.</p>
+        <p class="subtitle">Acompanhe diárias marcadas e avalie a profissional após o atendimento.</p>
         <div id="agendamentosList"></div>
+      </section>
+
+      <!-- Calendário de Agendamentos -->
+      <section class="card" id="calendarSection">
+        <div class="title">Calendário de Agendamentos</div>
+        <p class="subtitle">Toque no evento marcado na data para ver o status de confirmação ou a ficha da profissional.</p>
+
+        <div class="cal-header">
+          <button type="button" class="btn-outline" id="btnPrevMonth">‹ Mês</button>
+          <span class="cal-month" id="calMonthLabel"></span>
+          <button type="button" class="btn-outline" id="btnNextMonth">Mês ›</button>
+        </div>
+
+        <div class="cal-weekdays">
+          <div class="cal-weekday">Dom</div>
+          <div class="cal-weekday">Seg</div>
+          <div class="cal-weekday">Ter</div>
+          <div class="cal-weekday">Qua</div>
+          <div class="cal-weekday">Qui</div>
+          <div class="cal-weekday">Sex</div>
+          <div class="cal-weekday">Sáb</div>
+        </div>
+        <div class="cal-days" id="calDays"></div>
       </section>
     </div>
   </main>
 
-  <script>
-    const GOOGLE_SHEETS_API_URL = "https://script.google.com/macros/s/AKfycbwY0McWM4YOhaHcsdPxjHBAT_hh1ZXdRgLWdTZC6auz40_8sJHz_hBKx-eb1X9MdGCC/exec";
+  <!-- Modal / Frame de Avaliação (1 a 5 estrelas) -->
+  <div class="event-frame-backdrop hidden" id="ratingModal" role="dialog" aria-modal="true">
+    <div class="event-frame">
+      <div class="event-frame-top">
+        <div class="title" style="margin-bottom: 0;">Avaliar Atendimento</div>
+        <button type="button" class="btn-outline" id="btnCancelarAvaliacao">Fechar ✕</button>
+      </div>
+      <p class="subtitle" id="ratingProNome" style="margin-bottom: 6px;">Avaliando profissional</p>
+      <div class="stars-picker" id="starSelector"></div>
+      <div class="field">
+        <label for="ratingComment">Comentário (opcional)</label>
+        <textarea id="ratingComment" rows="3" placeholder="Como foi a limpeza, pontualidade e cuidado?"></textarea>
+      </div>
+      <button type="button" class="btn-primary" id="btnEnviarAvaliacao">Enviar Avaliação</button>
+      <div id="ratingFeedback" class="feedback hidden"></div>
+    </div>
+  </div>
+
+  <!-- Frame / Modal ao Clicar no Evento do Calendário -->
+  <div class="event-frame-backdrop hidden" id="eventFrameBackdrop" role="dialog" aria-modal="true" aria-labelledby="eventFrameTitle">
+    <div class="event-frame" id="eventFrame">
+      <div class="event-frame-top">
+        <div class="title" id="eventFrameTitle" style="margin-bottom: 0;">Detalhes do Agendamento</div>
+        <button type="button" class="btn-outline" id="btnCloseEventFrame">Fechar ✕</button>
+      </div>
+      <div id="eventFrameBody"></div>
+    </div>
+  </div>
+
+<script>
+    const GOOGLE_SHEETS_API_URL = "https://script.google.com/macros/s/AKfycbyl4COwJ1JneX_UTdFg45rsiOYoV3X0UswYgGdyYhXv8sahmneelcvZB1103Ajl4Vp-/exec";
     const STORAGE_KEY = "larlimpo_cliente_sessao";
 
     let currentUser = null;
     let currentAgendamentos = [];
+    let activeRatingAgendamentoId = null;
+    let activeRatingDiaristaNome = "";
+    let selectedStars = 5;
+    let calendarCursor = new Date();
+    calendarCursor.setDate(1);
 
     const loginSection = document.getElementById("loginSection");
-    const loggedArea = document.getElementById("loggedArea");
+    const loggedSection = document.getElementById("loggedArea");
     const loginForm = document.getElementById("loginForm");
+    const loginFeedback = document.getElementById("loginFeedback");
     const btnLogin = document.getElementById("btnLogin");
-    const loginError = document.getElementById("loginError");
 
     function onlyDigits(v) {
       return String(v || "").replace(/\D/g, "");
@@ -429,19 +685,14 @@
       return (Number(v) || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
     }
 
-    function formatCpf(cpf) {
-      const d = onlyDigits(cpf).padStart(11, "0").slice(-11);
-      return d.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, "$1.$2.$3-$4");
+    function showLoginFeedback(msg, type) {
+      if (!loginFeedback) return;
+      loginFeedback.textContent = msg;
+      loginFeedback.className = `feedback ${type}`;
+      loginFeedback.classList.remove("hidden");
     }
 
-    function formatTel(tel) {
-      const d = onlyDigits(tel);
-      if (d.length === 11) return d.replace(/(\d{2})(\d{5})(\d{4})/, "($1) $2-$3");
-      if (d.length === 10) return d.replace(/(\d{2})(\d{4})(\d{4})/, "($1) $2-$3");
-      return tel;
-    }
-
-    document.getElementById("loginCpf").addEventListener("input", (e) => {
+    document.getElementById("loginCpf")?.addEventListener("input", (e) => {
       let v = onlyDigits(e.target.value).slice(0, 11);
       v = v.replace(/(\d{3})(\d)/, "$1.$2");
       v = v.replace(/(\d{3})(\d)/, "$1.$2");
@@ -449,108 +700,88 @@
       e.target.value = v;
     });
 
-    document.getElementById("loginTelefone").addEventListener("input", (e) => {
+    document.getElementById("loginTelefone")?.addEventListener("input", (e) => {
       let v = onlyDigits(e.target.value).slice(0, 11);
       if (v.length > 6) v = v.replace(/(\d{2})(\d{5})(\d{0,4})/, "($1) $2-$3");
       else if (v.length > 2) v = v.replace(/(\d{2})(\d{0,5})/, "($1) $2");
       e.target.value = v;
     });
 
-    function renderSaldos(user) {
-      document.getElementById("saldoTotal").textContent = formatBRL(user.valor_total);
-      document.getElementById("saldoCongelado").textContent = formatBRL(user.valor_congelado);
-      document.getElementById("saldoLivre").textContent = formatBRL(user.valor_livre);
-    }
-
-    function renderAgendamentos() {
-      const container = document.getElementById("agendamentosList");
-      if (!currentAgendamentos.length) {
-        container.innerHTML = `<p style="font-size: 0.85rem; color: var(--muted);">Nenhum atendimento registrado ainda.</p>`;
-        return;
+    function renderStarButtons() {
+      const container = document.getElementById("starSelector");
+      if (!container) return;
+      container.innerHTML = "";
+      for (let i = 1; i <= 5; i++) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "star-btn" + (i <= selectedStars ? " active" : "");
+        b.textContent = "★";
+        b.addEventListener("click", () => {
+          selectedStars = i;
+          renderStarButtons();
+        });
+        container.appendChild(b);
       }
-
-      container.innerHTML = currentAgendamentos.map((ag) => {
-        const isAgendado = String(ag.status).toUpperCase() === "AGENDADO";
-        const jaAvaliado = Number(ag.avaliacao_estrelas) > 0;
-
-        return `
-          <div class="ag-item" id="card_${ag.agendamento_id}">
-            <div class="ag-top">
-              <strong>${ag.data_servico || "Data a definir"} • ${formatBRL(ag.valor_diaria)}</strong>
-              <span class="status-pill ${isAgendado ? "AGENDADO" : "CONCLUIDO"}">
-                ${isAgendado ? "Congelado (Agendado)" : "Concluído"}
-              </span>
-            </div>
-            <div style="font-size: 0.82rem; color: var(--muted); margin-bottom: 8px;">
-              Profissional: <strong>${ag.diarista_nome || "Profissional Verificada"}</strong> • Modalidade: ${ag.modalidade}
-            </div>
-
-            ${isAgendado ? `
-              <button type="button" class="btn-outline" onclick="confirmarConclusao('${ag.agendamento_id}')">
-                Confirmar Atendimento Efetuado (Debitar Saldo)
-              </button>
-            ` : ""}
-
-            ${!isAgendado && jaAvaliado ? `
-              <div style="margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); font-size: 0.83rem;">
-                <div>Sua avaliação: <strong style="color: var(--accent);">${"★".repeat(Number(ag.avaliacao_estrelas))}</strong> (${ag.avaliacao_estrelas}/5)</div>
-                ${ag.avaliacao_comentario ? `<div style="color: var(--muted); font-style: italic;">"${ag.avaliacao_comentario}"</div>` : ""}
-              </div>
-            ` : ""}
-
-            ${!isAgendado && !jaAvaliado ? `
-              <div style="margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border);">
-                <label>Avalie a profissional (1 a 5 estrelas):</label>
-                <div class="stars-picker" data-ag="${ag.agendamento_id}" data-selected="5">
-                  ${[1, 2, 3, 4, 5].map((n) => `
-                    <button type="button" class="star-btn active" data-val="${n}" onclick="selecionarEstrela('${ag.agendamento_id}', ${n})">★</button>
-                  `).join("")}
-                </div>
-                <textarea id="coment_${ag.agendamento_id}" rows="2" placeholder="Conte como foi o atendimento da profissional..."></textarea>
-                <button type="button" class="btn-primary" style="margin-top: 8px; padding: 9px;" onclick="enviarAvaliacao('${ag.agendamento_id}', '${(ag.diarista_nome || "Profissional Verificada").replace(/'/g, "")}')">
-                  Enviar Avaliação
-                </button>
-                <div id="fb_${ag.agendamento_id}" class="feedback hidden"></div>
-              </div>
-            ` : ""}
-          </div>
-        `;
-      }).join("");
     }
 
-    function renderLoggedArea(user, agendamentos) {
-      currentUser = user;
-      currentAgendamentos = agendamentos || [];
-
-      const fallbackAvatar = `https://ui-avatars.com/api/?name=${encodeURIComponent(user.nome || "Cliente")}&background=ccfbf1&color=115e59&bold=true`;
-      const fotoEl = document.getElementById("userFoto");
-      fotoEl.src = user.foto && user.foto.trim() ? user.foto : fallbackAvatar;
-      fotoEl.onerror = () => { fotoEl.src = fallbackAvatar; };
-
-      document.getElementById("userNome").textContent = user.nome || "Cliente";
-      document.getElementById("userId").textContent = `ID: ${user.id || "—"}`;
-      document.getElementById("userModalidade").textContent = user.modalidade_contratada || "Avulsa";
-      document.getElementById("userPagamento").textContent = user.ultimo_pagamento_efetuado || "—";
-      document.getElementById("userDocs").textContent = `${formatCpf(user.cpf)} • ${formatTel(user.telefone)}`;
-      document.getElementById("userEndereco").textContent = user.endereco || "—";
-
-      renderSaldos(user);
-      renderAgendamentos();
-
-      loginSection.classList.add("hidden");
-      loggedArea.classList.remove("hidden");
-    }
-
-    window.selecionarEstrela = function (agId, nota) {
-      const picker = document.querySelector(`.stars-picker[data-ag="${agId}"]`);
-      if (!picker) return;
-      picker.dataset.selected = String(nota);
-      picker.querySelectorAll(".star-btn").forEach((btn) => {
-        btn.classList.toggle("active", Number(btn.dataset.val) <= nota);
-      });
+    window.abrirModalAvaliacao = function (agendamentoId, diaristaNome) {
+      activeRatingAgendamentoId = agendamentoId;
+      activeRatingDiaristaNome = diaristaNome || "Profissional LarLimpo";
+      selectedStars = 5;
+      const nomeEl = document.getElementById("ratingProNome");
+      const commentEl = document.getElementById("ratingComment");
+      const fbEl = document.getElementById("ratingFeedback");
+      if (nomeEl) nomeEl.textContent = `Avaliando: ${activeRatingDiaristaNome}`;
+      if (commentEl) commentEl.value = "";
+      if (fbEl) fbEl.classList.add("hidden");
+      renderStarButtons();
+      document.getElementById("ratingModal")?.classList.remove("hidden");
     };
 
-    window.confirmarConclusao = async function (agendamentoId) {
+    document.getElementById("btnCancelarAvaliacao")?.addEventListener("click", () => {
+      document.getElementById("ratingModal")?.classList.add("hidden");
+      activeRatingAgendamentoId = null;
+    });
+
+    document.getElementById("btnEnviarAvaliacao")?.addEventListener("click", async () => {
+      if (!activeRatingAgendamentoId || !currentUser) return;
+      const fb = document.getElementById("ratingFeedback");
+      const comentario = document.getElementById("ratingComment")?.value.trim() || "";
+
+      try {
+        const res = await fetch(GOOGLE_SHEETS_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "avaliar",
+            agendamento_id: activeRatingAgendamentoId,
+            cliente_id: currentUser.id,
+            cliente_nome: currentUser.nome,
+            diarista_nome: activeRatingDiaristaNome,
+            estrelas: selectedStars,
+            comentario
+          })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          await atualizarDadosCliente(currentUser.cpf, currentUser.telefone);
+          document.getElementById("ratingModal")?.classList.add("hidden");
+        } else if (fb) {
+          fb.textContent = data.error || "Não foi possível enviar a avaliação.";
+          fb.className = "feedback err";
+          fb.classList.remove("hidden");
+        }
+      } catch (err) {
+        if (fb) {
+          fb.textContent = "Erro ao conectar com a planilha.";
+          fb.className = "feedback err";
+          fb.classList.remove("hidden");
+        }
+      }
+    });
+
+    window.concluirAtendimento = async function (agendamentoId) {
+      if (!currentUser) return;
       try {
         const res = await fetch(GOOGLE_SHEETS_API_URL, {
           method: "POST",
@@ -562,121 +793,447 @@
         });
         const data = await res.json();
         if (data.ok) {
-          currentUser.valor_total = data.saldos.valor_total;
-          currentUser.valor_congelado = data.saldos.valor_congelado;
-          currentUser.valor_livre = data.saldos.valor_livre;
-          currentAgendamentos = data.agendamentos;
-          localStorage.setItem(STORAGE_KEY, JSON.stringify({ user: currentUser, agendamentos: currentAgendamentos }));
-          renderSaldos(currentUser);
-          renderAgendamentos();
+          await atualizarDadosCliente(currentUser.cpf, currentUser.telefone);
+        } else {
+          alert(data.error || "Não foi possível concluir o atendimento.");
         }
       } catch (err) {
-        alert("Não foi possível atualizar o atendimento agora.");
+        alert("Erro ao atualizar atendimento.");
       }
     };
 
-    window.enviarAvaliacao = async function (agendamentoId, diaristaNome) {
-      const picker = document.querySelector(`.stars-picker[data-ag="${agendamentoId}"]`);
-      const estrelas = Number(picker?.dataset.selected || 5);
-      const comentario = document.getElementById(`coment_${agendamentoId}`)?.value.trim() || "";
-      const fb = document.getElementById(`fb_${agendamentoId}`);
-
-      try {
-        const res = await fetch(GOOGLE_SHEETS_API_URL, {
-          method: "POST",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({
-            action: "avaliar",
-            agendamento_id: agendamentoId,
-            cliente_id: currentUser.id,
-            cliente_nome: currentUser.nome,
-            diarista_nome: diaristaNome,
-            estrelas,
-            comentario
-          })
-        });
-        const data = await res.json();
-        if (data.ok) {
-          const item = currentAgendamentos.find((a) => a.agendamento_id === agendamentoId);
-          if (item) {
-            item.avaliacao_estrelas = estrelas;
-            item.avaliacao_comentario = comentario;
-          }
-          localStorage.setItem(STORAGE_KEY, JSON.stringify({ user: currentUser, agendamentos: currentAgendamentos }));
-          renderAgendamentos();
-        } else if (fb) {
-          fb.textContent = data.error || "Erro ao enviar avaliação.";
-          fb.className = "feedback err";
-          fb.classList.remove("hidden");
-        }
-      } catch (err) {
-        if (fb) {
-          fb.textContent = "Falha de conexão ao salvar avaliação.";
-          fb.className = "feedback err";
-          fb.classList.remove("hidden");
-        }
+    function extrairIsoData(ag) {
+      if (ag.data_iso && /^\d{4}-\d{2}-\d{2}/.test(String(ag.data_iso))) {
+        return String(ag.data_iso).slice(0, 10);
       }
-    };
+      const raw = String(ag.data_servico || "").trim();
+      if (/^\d{4}-\d{2}-\d{2}/.test(raw)) return raw.slice(0, 10);
+      const br = raw.match(/^(\d{2})\/(\d{2})\/(\d{4})/);
+      if (br) return `${br[3]}-${br[2]}-${br[1]}`;
+      return "";
+    }
 
-    loginForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      loginError.classList.add("hidden");
+    function abrirFrameEvento(ag) {
+      const backdrop = document.getElementById("eventFrameBackdrop");
+      const titleEl = document.getElementById("eventFrameTitle");
+      const bodyEl = document.getElementById("eventFrameBody");
+      if (!backdrop || !bodyEl || !ag) return;
 
-      const cpf = onlyDigits(document.getElementById("loginCpf").value);
-      const telefone = onlyDigits(document.getElementById("loginTelefone").value);
+      const st = String(ag.status || "AGENDADO").toUpperCase();
+      const confirmado = Boolean(ag.confirmado) || st === "CONFIRMADO" || st === "CONCLUIDO";
+      const proNome = ag.diarista_nome || "Profissional LarLimpo";
+      const proId = ag.diarista_id || "—";
+      const proMedia = ag.diarista_media != null ? `★ ${Number(ag.diarista_media).toFixed(1)}` : "★ 5.0";
+      const avatarFallback = `https://ui-avatars.com/api/?name=${encodeURIComponent(proNome)}&background=ccfbf1&color=115e59&bold=true`;
+      const proFoto = ag.diarista_foto && String(ag.diarista_foto).trim() ? ag.diarista_foto : avatarFallback;
 
-      btnLogin.disabled = true;
-      btnLogin.textContent = "Carregando...";
+      if (titleEl) titleEl.textContent = `Agendamento • ${ag.data_servico || "Data"}`;
 
-      try {
-        const url = `${GOOGLE_SHEETS_API_URL}?action=login&cpf=${encodeURIComponent(cpf)}&telefone=${encodeURIComponent(telefone)}`;
-        const res = await fetch(url);
-        const data = await res.json();
+      bodyEl.innerHTML = `
+        <div class="info-list" style="margin-bottom: 12px;">
+          <div class="info-row">
+            <span class="info-label">Status</span>
+            <span class="info-val">${confirmado ? "Profissional Confirmada" : "Aguardando confirmar o profissional"}</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Modalidade & Valor</span>
+            <span class="info-val">${ag.modalidade || "Avulsa"} • ${formatBRL(ag.valor_diaria)}</span>
+          </div>
+        </div>
+        ${confirmado ? `
+          <div class="pro-card">
+            <img src="${proFoto}" alt="${proNome}" class="pro-photo" onerror="this.src='${avatarFallback}'" />
+            <div>
+              <div style="font-weight: 800; color: var(--primary-dark);">${proNome}</div>
+              <div class="pro-meta">${proMedia} • ID: ${proId}</div>
+            </div>
+          </div>
+        ` : `
+          <div class="feedback" style="background: #fffbeb; color: #92400e;">
+            Assim que uma prestadora aceitar este serviço no painel, os dados e a foto dela aparecerão aqui.
+          </div>
+        `}
+      `;
 
-        if (!data.ok || !data.user) {
-          loginError.textContent = data.error || "Cadastro não encontrado.";
-          loginError.classList.remove("hidden");
-          return;
-        }
+      backdrop.classList.remove("hidden");
+    }
 
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({ user: data.user, agendamentos: data.agendamentos }));
-        renderLoggedArea(data.user, data.agendamentos);
-      } catch (err) {
-        loginError.textContent = "Erro ao conectar com a planilha.";
-        loginError.classList.remove("hidden");
-      } finally {
-        btnLogin.disabled = false;
-        btnLogin.textContent = "Entrar";
+    document.getElementById("btnCloseEventFrame")?.addEventListener("click", () => {
+      document.getElementById("eventFrameBackdrop")?.classList.add("hidden");
+    });
+
+    document.getElementById("eventFrameBackdrop")?.addEventListener("click", (e) => {
+      if (e.target.id === "eventFrameBackdrop") {
+        e.currentTarget.classList.add("hidden");
       }
     });
 
-    document.getElementById("btnLogout").addEventListener("click", () => {
+    function renderCalendario() {
+      const labelEl = document.getElementById("calMonthLabel");
+      const daysEl = document.getElementById("calDays");
+      if (!labelEl || !daysEl) return;
+
+      const year = calendarCursor.getFullYear();
+      const month = calendarCursor.getMonth();
+      labelEl.textContent = calendarCursor.toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
+
+      const firstDayWeek = new Date(year, month, 1).getDay();
+      const lastDateMonth = new Date(year, month + 1, 0).getDate();
+
+      const eventosPorDia = {};
+      currentAgendamentos.forEach((ag) => {
+        const iso = extrairIsoData(ag);
+        if (!iso) return;
+        const [y, m, d] = iso.split("-").map(Number);
+        if (y === year && m - 1 === month) {
+          if (!eventosPorDia[d]) eventosPorDia[d] = [];
+          eventosPorDia[d].push(ag);
+        }
+      });
+
+      let html = "";
+      for (let i = 0; i < firstDayWeek; i++) {
+        html += `<div class="cal-day empty"></div>`;
+      }
+
+      for (let day = 1; day <= lastDateMonth; day++) {
+        const list = eventosPorDia[day] || [];
+        const hasEvent = list.length > 0;
+        const primeiro = list[0];
+        const confirmado = primeiro && (primeiro.confirmado || String(primeiro.status || "").toUpperCase() === "CONFIRMADO" || String(primeiro.status || "").toUpperCase() === "CONCLUIDO");
+
+        html += `
+          <div class="cal-day ${hasEvent ? "has-event" : ""}" data-day="${day}">
+            <span>${day}</span>
+            ${hasEvent ? `<span class="cal-event-pill ${confirmado ? "" : "aguardando"}">${confirmado ? "Confirmado" : "Aguardando"}</span>` : ""}
+          </div>
+        `;
+      }
+
+      daysEl.innerHTML = html;
+
+      daysEl.querySelectorAll(".cal-day.has-event").forEach((cell) => {
+        cell.addEventListener("click", () => {
+          const d = Number(cell.dataset.day);
+          const list = eventosPorDia[d] || [];
+          if (list[0]) abrirFrameEvento(list[0]);
+        });
+      });
+    }
+
+    document.getElementById("btnPrevMonth")?.addEventListener("click", () => {
+      calendarCursor.setMonth(calendarCursor.getMonth() - 1);
+      renderCalendario();
+    });
+
+    document.getElementById("btnNextMonth")?.addEventListener("click", () => {
+      calendarCursor.setMonth(calendarCursor.getMonth() + 1);
+      renderCalendario();
+    });
+
+    function renderLoggedArea(user, agendamentos) {
+      currentUser = user;
+      currentAgendamentos = agendamentos || [];
+
+      const fallbackAvatar = `https://ui-avatars.com/api/?name=${encodeURIComponent(user.nome || "Cliente")}&background=ccfbf1&color=115e59&bold=true`;
+      const avatarEl = document.getElementById("userAvatar");
+      if (avatarEl) {
+        avatarEl.src = user.foto && String(user.foto).trim() ? user.foto : fallbackAvatar;
+        avatarEl.onerror = () => { avatarEl.src = fallbackAvatar; };
+      }
+
+      const setText = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+
+      setText("userName", user.nome || "Cliente");
+      setText("userId", `ID: ${user.id || "—"}`);
+      setText("userDocs", `${user.cpf || "—"} • ${user.telefone || "—"}`);
+      setText("userModalidade", user.modalidade_contratada || "Avulsa");
+      setText("userUltimoPagamento", user.ultimo_pagamento_efetuado || "Nenhum pagamento registrado");
+      setText("userEndereco", user.endereco || "Não informado");
+
+      setText("saldoTotal", formatBRL(user.valor_total));
+      setText("saldoCongelado", formatBRL(user.valor_congelado));
+      setText("saldoLivre", formatBRL(user.valor_livre));
+
+      const listEl = document.getElementById("agendamentosList");
+      if (listEl) {
+        if (!currentAgendamentos.length) {
+          listEl.innerHTML = `<p style="font-size: 0.85rem; color: var(--muted);">Nenhum agendamento encontrado.</p>`;
+        } else {
+          listEl.innerHTML = currentAgendamentos.map((ag) => {
+            const st = String(ag.status || "AGENDADO").toUpperCase();
+            const isConcluido = st === "CONCLUIDO";
+            const badgeClass = isConcluido ? "concluido" : (st === "CONFIRMADO" ? "confirmado" : "aberto");
+            const badgeLabel = isConcluido ? "Concluído" : (st === "CONFIRMADO" ? "Confirmado" : "Aguardando Profissional");
+            const proNome = ag.diarista_nome || "Profissional LarLimpo";
+            const jaAvaliou = Boolean(ag.avaliacao_estrelas);
+
+            return `
+              <div class="booking-item">
+                <div class="booking-top">
+                  <strong>${ag.data_servico || "Data a combinar"} • ${formatBRL(ag.valor_diaria)}</strong>
+                  <span class="status-badge ${badgeClass}">${badgeLabel}</span>
+                </div>
+                <div style="font-size: 0.82rem; color: var(--muted); margin-bottom: 8px;">
+                  Modalidade: <strong>${ag.modalidade || "Avulsa"}</strong> • Profissional: <strong>${proNome}</strong>
+                </div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                  ${!isConcluido ? `
+                    <button type="button" class="btn-outline" onclick="concluirAtendimento('${ag.agendamento_id}')">
+                      Confirmar Conclusão
+                    </button>
+                  ` : ""}
+                  ${!jaAvaliou ? `
+                    <button type="button" class="btn-outline" onclick="abrirModalAvaliacao('${ag.agendamento_id}', '${proNome.replace(/'/g, "\\'")}')">
+                      Avaliar (1 a 5 ★)
+                    </button>
+                  ` : `
+                    <span style="font-size: 0.78rem; font-weight: 700; color: var(--success);">
+                      Avaliado: ${"★".repeat(Number(ag.avaliacao_estrelas) || 5)}
+                    </span>
+                  `}
+                </div>
+              </div>
+            `;
+          }).join("");
+        }
+      }
+
+      renderCalendario();
+      loginSection?.classList.add("hidden");
+      loggedSection?.classList.remove("hidden");
+    }
+
+    async function atualizarDadosCliente(cpf, telefone) {
+      const url = `${GOOGLE_SHEETS_API_URL}?action=login&cpf=${encodeURIComponent(onlyDigits(cpf))}&telefone=${encodeURIComponent(onlyDigits(telefone))}`;
+      const res = await fetch(url);
+      const data = await res.json();
+      if (!data.ok || !data.user) {
+        throw new Error(data.error || "Não foi possível atualizar os dados.");
+      }
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        user: data.user,
+        agendamentos: data.agendamentos || []
+      }));
+      renderLoggedArea(data.user, data.agendamentos || []);
+    }
+
+    loginForm?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      loginFeedback?.classList.add("hidden");
+
+      const cpf = onlyDigits(document.getElementById("loginCpf")?.value);
+      const tel = onlyDigits(document.getElementById("loginTelefone")?.value);
+
+      if (cpf.length !== 11 || tel.length < 10) {
+        showLoginFeedback("Informe um CPF válido (11 dígitos) e WhatsApp com DDD.", "err");
+        return;
+      }
+
+      if (btnLogin) {
+        btnLogin.disabled = true;
+        btnLogin.textContent = "Entrando...";
+      }
+
+      try {
+        await atualizarDadosCliente(cpf, tel);
+      } catch (err) {
+        showLoginFeedback(err.message || "Erro ao consultar a planilha.", "err");
+      } finally {
+        if (btnLogin) {
+          btnLogin.disabled = false;
+          btnLogin.textContent = "Entrar na Minha Área";
+        }
+      }
+    });
+
+    document.getElementById("btnAtualizar")?.addEventListener("click", async () => {
+      if (!currentUser) return;
+      try {
+        await atualizarDadosCliente(currentUser.cpf, currentUser.telefone);
+      } catch (err) {
+        alert("Não foi possível atualizar agora.");
+      }
+    });
+
+    document.getElementById("btnSair")?.addEventListener("click", () => {
       localStorage.removeItem(STORAGE_KEY);
-      loggedArea.classList.add("hidden");
-      loginSection.classList.remove("hidden");
+      currentUser = null;
+      currentAgendamentos = [];
+      document.getElementById("areaBookingBox")?.classList.add("hidden");
+      loggedSection?.classList.add("hidden");
+      loginSection?.classList.remove("hidden");
+    });
+
+    // Agendamento em etapas dentro da própria minha-area.html
+    const areaBookingBox = document.getElementById("areaBookingBox");
+    const stepBooking1 = document.getElementById("stepBooking1");
+    const stepBooking2 = document.getElementById("stepBooking2");
+    const stepBooking3 = document.getElementById("stepBooking3");
+
+    document.getElementById("btnAbrirAgendarAqui")?.addEventListener("click", () => {
+      if (!areaBookingBox) return;
+      if (currentUser) {
+        const nomeEl = document.getElementById("mNome");
+        const telEl = document.getElementById("mTelefone");
+        const endEl = document.getElementById("mEndereco");
+        if (nomeEl) nomeEl.value = currentUser.nome || "";
+        if (telEl) telEl.value = currentUser.telefone || "";
+        if (endEl) endEl.value = currentUser.endereco || "";
+      }
+      stepBooking1?.classList.remove("hidden");
+      stepBooking2?.classList.add("hidden");
+      stepBooking3?.classList.add("hidden");
+      areaBookingBox.classList.remove("hidden");
+      areaBookingBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    document.getElementById("btnFecharAgendarAqui")?.addEventListener("click", () => {
+      areaBookingBox?.classList.add("hidden");
+    });
+
+    document.getElementById("btnIrPasso2MinhaArea")?.addEventListener("click", () => {
+      if (!document.getElementById("mDataServico")?.value) {
+        alert("Escolha a data desejada.");
+        return;
+      }
+      stepBooking1?.classList.add("hidden");
+      stepBooking2?.classList.remove("hidden");
+    });
+
+    document.getElementById("btnVoltarPasso1MinhaArea")?.addEventListener("click", () => {
+      stepBooking2?.classList.add("hidden");
+      stepBooking1?.classList.remove("hidden");
+    });
+
+    document.getElementById("btnIrPasso3MinhaArea")?.addEventListener("click", () => {
+      const nome = document.getElementById("mNome")?.value.trim() || "";
+      const tel = onlyDigits(document.getElementById("mTelefone")?.value);
+      const end = document.getElementById("mEndereco")?.value.trim() || "";
+      if (!nome || tel.length < 10 || !end) {
+        alert("Preencha nome, WhatsApp e endereço.");
+        return;
+      }
+      const titularEl = document.getElementById("mTitular");
+      if (titularEl && !titularEl.value.trim()) titularEl.value = nome;
+      stepBooking2?.classList.add("hidden");
+      stepBooking3?.classList.remove("hidden");
+    });
+
+    document.getElementById("btnVoltarPasso2MinhaArea")?.addEventListener("click", () => {
+      stepBooking3?.classList.add("hidden");
+      stepBooking2?.classList.remove("hidden");
+    });
+
+    document.getElementById("btnConfirmarMinhaArea")?.addEventListener("click", async () => {
+      const fb = document.getElementById("mBookingFeedback");
+      const btn = document.getElementById("btnConfirmarMinhaArea");
+      fb?.classList.add("hidden");
+
+      const numCartao = onlyDigits(document.getElementById("mCartao")?.value);
+      const valCartao = document.getElementById("mValidade")?.value.trim() || "";
+      const cvvCartao = document.getElementById("mCvv")?.value.trim() || "";
+
+      if (numCartao.length < 13 || !/^\d{2}\/\d{2}$/.test(valCartao) || cvvCartao.length < 3) {
+        if (fb) {
+          fb.textContent = "Confira número, validade e CVV do cartão.";
+          fb.className = "feedback err";
+          fb.classList.remove("hidden");
+        }
+        return;
+      }
+
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "Salvando...";
+      }
+
+      try {
+        const valorDiaria = Number(document.getElementById("mValorDiaria")?.value) || 210;
+        const nomeVal = document.getElementById("mNome")?.value.trim() || currentUser?.nome || "Cliente";
+        const telVal = document.getElementById("mTelefone")?.value.trim() || currentUser?.telefone || "";
+        const endVal = document.getElementById("mEndereco")?.value.trim() || currentUser?.endereco || "";
+        const cpfVal = currentUser?.cpf || "";
+
+        const cobrancaRes = await fetch(GOOGLE_SHEETS_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "processar_pagamento",
+            valor: valorDiaria,
+            metodo: "cartao",
+            parcelas: 1,
+            modalidade_contratada: currentUser?.modalidade_contratada || "Avulsa",
+            cliente: { nome: nomeVal, cpf: cpfVal, telefone: telVal },
+            cartao: {
+              titular: document.getElementById("mTitular")?.value.trim() || nomeVal,
+              numero: document.getElementById("mCartao")?.value.trim() || "",
+              validade: valCartao,
+              cvv: cvvCartao
+            }
+          })
+        });
+        const cobrancaJson = await cobrancaRes.json();
+        if (!cobrancaJson.ok) {
+          throw new Error(cobrancaJson.error || "Pagamento não autorizado.");
+        }
+
+        const payload = {
+          action: "criar_agendamento",
+          nome: nomeVal,
+          cpf: cpfVal,
+          telefone: telVal,
+          modalidade_contratada: currentUser?.modalidade_contratada || "Avulsa",
+          valor_pago: valorDiaria,
+          valor_diaria: valorDiaria,
+          data_servico: document.getElementById("mDataServico")?.value || "",
+          endereco: endVal,
+          foto: currentUser?.foto || ""
+        };
+
+        const res = await fetch(GOOGLE_SHEETS_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+
+        if (!data.ok) {
+          throw new Error(data.error || "Não foi possível salvar o agendamento.");
+        }
+
+        await atualizarDadosCliente(cpfVal, telVal);
+        areaBookingBox?.classList.add("hidden");
+      } catch (err) {
+        if (fb) {
+          fb.textContent = err.message || "Erro ao conectar com a planilha.";
+          fb.className = "feedback err";
+          fb.classList.remove("hidden");
+        }
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = "Confirmar Agendamento";
+        }
+      }
     });
 
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) {
       try {
         const parsed = JSON.parse(saved);
-        if (parsed.user) renderLoggedArea(parsed.user, parsed.agendamentos);
+        if (parsed.user) {
+          renderLoggedArea(parsed.user, parsed.agendamentos || []);
+          atualizarDadosCliente(parsed.user.cpf, parsed.user.telefone).catch(() => {});
+        }
       } catch (e) {
         localStorage.removeItem(STORAGE_KEY);
       }
-    } 
-    const registroPlanilha = {
-          action: "criar_agendamento",
-          nome: cobrancaPayload.cliente.nome,
-          cpf: cobrancaPayload.cliente.cpfTitular,
-          telefone: cobrancaPayload.cliente.telefone,
-          modalidade_contratada: state.plan.charAt(0).toUpperCase() + state.plan.slice(1),
-          valor_pago: Number(total.toFixed(2)),
-          valor_diaria: Number(valorDiaria.toFixed(2)),
-          data_servico: document.getElementById("dataServico").value,
-          endereco: document.getElementById("endereco").value.trim(),
-          foto: state.apkContext.foto || ""
-        };
+    }
   </script>
 </body>
 </html>
