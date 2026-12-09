@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Área da Diarista — LarLimpo Já</title>
+  <title>Área da Prestadora — Dona Maria &amp; Seu João</title>
   <style>
     :root {
       --primary: #0f766e;
@@ -46,7 +46,7 @@
     }
 
     .header-inner {
-      max-width: 540px;
+      max-width: 560px;
       margin: 0 auto;
       display: flex;
       align-items: center;
@@ -56,7 +56,7 @@
 
     .brand {
       font-weight: 800;
-      font-size: 1.1rem;
+      font-size: 1.02rem;
       color: var(--primary-dark);
       text-decoration: none;
     }
@@ -68,11 +68,12 @@
       padding: 4px 10px;
       border-radius: 999px;
       font-weight: 700;
+      white-space: nowrap;
     }
 
     .container {
       width: 100%;
-      max-width: 540px;
+      max-width: 560px;
       margin: 0 auto;
       padding: 16px;
     }
@@ -141,7 +142,7 @@
       margin-left: 4px;
     }
 
-    input, textarea {
+    input, select, textarea {
       width: 100%;
       padding: 11px 12px;
       border: 1px solid var(--border);
@@ -152,9 +153,48 @@
       color: var(--text);
     }
 
-    input:focus, textarea:focus {
+    input:focus, select:focus, textarea:focus {
       outline: none;
       border-color: var(--primary);
+    }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .cat-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #f8fafc;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .cat-option input[type="checkbox"] {
+      width: auto;
+      accent-color: var(--primary);
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .check-row input[type="checkbox"] {
+      width: auto;
+      margin-top: 3px;
+      accent-color: var(--primary);
     }
 
     .photo-upload-box {
@@ -226,6 +266,22 @@
       border: 2px solid var(--primary);
       background: var(--primary-light);
       flex-shrink: 0;
+    }
+
+    .tags-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .cat-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 2px 8px;
+      border-radius: 999px;
     }
 
     .metrics-grid {
@@ -345,16 +401,16 @@
 <body>
   <header>
     <div class="header-inner">
-      <a href="index.html" class="brand">✦ LarLimpo Já</a>
-      <span class="badge-pro">Área da Diarista</span>
+      <a href="index.html" class="brand">✦ Dona Maria &amp; Seu João</a>
+      <span class="badge-pro">Portal do Prestador</span>
     </div>
   </header>
 
   <main class="container">
     <!-- ACESSO: ENTRAR OU CADASTRAR -->
     <section class="card" id="authSection">
-      <div class="title">Portal da Prestadora de Serviços</div>
-      <p class="subtitle">Acesse sua conta ou cadastre-se para aceitar serviços e acompanhar seus ganhos.</p>
+      <div class="title">Dona Maria &amp; Seu João — Prestadores</div>
+      <p class="subtitle">Serviços de <strong>Limpeza Geral</strong> e <strong>Manutenção geral</strong> em Sumaré, Campinas e região. Você escolhe qual serviço executa e quando aceitar.</p>
 
       <div class="auth-tabs">
         <button type="button" class="auth-tab active" id="tabLogin">Entrar</button>
@@ -388,8 +444,13 @@
         </div>
 
         <div class="field">
+          <label for="cadEmail">E-mail <span class="optional-tag">(opcional)</span></label>
+          <input type="email" id="cadEmail" placeholder="Ex.: anapaula@email.com" />
+        </div>
+
+        <div class="field">
           <label for="cadEndereco">Seu endereço / bairro (para cálculo de distância)</label>
-          <input type="text" id="cadEndereco" placeholder="Ex.: Rua das Flores, 120 - Paulínia, SP" />
+          <input type="text" id="cadEndereco" placeholder="Ex.: Centro, Sumaré - SP ou Cambuí, Campinas - SP" />
         </div>
 
         <div class="field">
@@ -397,25 +458,48 @@
           <input type="tel" id="cadTel" placeholder="(19) 99999-9999" maxlength="15" inputmode="tel" required />
         </div>
 
+        <div class="field">
+          <label>Tipo de serviço que você executa (marque um ou ambos)</label>
+          <div class="cat-grid">
+            <label class="cat-option">
+              <input type="checkbox" name="cadTipoServico" value="Limpeza Geral" checked />
+              <span>Limpeza Geral</span>
+            </label>
+            <label class="cat-option">
+              <input type="checkbox" name="cadTipoServico" value="Manutenção geral" />
+              <span>Manutenção geral</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="cadMateriais">Materiais e equipamentos de trabalho</label>
+          <select id="cadMateriais">
+            <option value="A combinar com o contratante">A combinar com o contratante</option>
+            <option value="Possuo itens básicos / levo conforme o serviço">Possuo itens básicos / levo conforme o serviço</option>
+            <option value="Prefiro que o contratante forneça">Prefiro que o contratante forneça</option>
+          </select>
+        </div>
+
         <!-- Upload de Foto -->
         <div class="field">
           <label for="cadFotoFile">Foto de perfil</label>
           <div class="photo-upload-box">
-            <img id="cadFotoPreview" class="photo-preview" src="https://ui-avatars.com/api/?name=Diarista&background=ccfbf1&color=115e59&bold=true" alt="Prévia da foto" />
+            <img id="cadFotoPreview" class="photo-preview" src="https://ui-avatars.com/api/?name=Dona+Maria&background=ccfbf1&color=115e59&bold=true" alt="Prévia da foto" />
             <div style="flex: 1;">
               <input type="file" id="cadFotoFile" accept="image/*" />
-              <div class="file-meta" id="cadFotoNome">Escolha uma foto nítida do seu rosto</div>
+              <div class="file-meta" id="cadFotoNome">Escolha uma foto nítida para seu perfil profissional</div>
             </div>
           </div>
         </div>
 
         <!-- Currículo Textual -->
         <div class="field">
-          <label for="cadCurriculo">Currículo e experiência profissional</label>
-          <textarea id="cadCurriculo" rows="4" placeholder="Descreva sua experiência com limpeza residencial, pós-obra, organização, referências e regiões atendidas..." required></textarea>
+          <label for="cadCurriculo">Experiência profissional e serviços realizados</label>
+          <textarea id="cadCurriculo" rows="4" placeholder="Descreva sua experiência em Limpeza Geral ou Manutenção geral, referências e regiões atendidas..." required></textarea>
         </div>
 
-        <!-- Anexo de Antecedentes Criminais (Não Obrigatório) -->
+        <!-- Anexo de Antecedentes Criminais (Opcional) -->
         <div class="field">
           <label for="cadAntecedentes">
             Anexar antecedentes criminais <span class="optional-tag">(opcional)</span>
@@ -424,19 +508,25 @@
           <div class="file-meta" id="cadAntecedentesNome">Opcional — você pode anexar PDF ou imagem agora ou depois.</div>
         </div>
 
+        <label class="check-row">
+          <input type="checkbox" id="cadDeclaracao" required />
+          <span>Declaro que as informações fornecidas são verdadeiras e concordo com os Termos de Uso, Política de Privacidade e regras de conduta da plataforma, mantendo autonomia para aceitar ou recusar serviços.</span>
+        </label>
+
         <button type="submit" class="btn-primary" id="btnCadastroPro">Concluir Cadastro</button>
         <div id="cadastroProFeedback" class="feedback hidden"></div>
       </form>
     </section>
 
-    <!-- PAINEL LOGADO DA DIARISTA -->
+    <!-- PAINEL LOGADO DO PRESTADOR -->
     <div id="proDashboard" class="hidden">
       <section class="card">
         <div class="profile-top">
-          <img id="proFoto" class="profile-avatar" src="" alt="Foto da diarista" />
+          <img id="proFoto" class="profile-avatar" src="" alt="Foto do prestador" />
           <div style="flex: 1;">
             <div class="title" id="proNome" style="margin-bottom: 2px;">—</div>
             <div style="font-size: 0.75rem; color: var(--muted);" id="proId">ID: —</div>
+            <div class="tags-line" id="proTipoServicoTags"></div>
           </div>
           <button type="button" class="btn-outline" id="btnAtualizarPainel">Atualizar</button>
           <button type="button" class="btn-outline" id="btnSairPro">Sair</button>
@@ -463,23 +553,25 @@
 
         <div class="curriculo-box">
           <strong style="display: block; font-size: 0.75rem; text-transform: uppercase; color: var(--muted); margin-bottom: 4px;">
-            Currículo
+            Tipo de Serviço &amp; Experiência
           </strong>
+          <div id="proTipoServicoResumo" style="font-weight: 700; color: var(--primary-dark); margin-bottom: 6px;">—</div>
           <p id="proCurriculoTexto" style="white-space: pre-line;">—</p>
-          <div id="proAntecedentesStatus" style="margin-top: 6px; font-size: 0.78rem; color: var(--muted);"></div>
+          <div id="proMateriaisStatus" style="margin-top: 6px; font-size: 0.78rem; color: var(--muted);"></div>
+          <div id="proAntecedentesStatus" style="margin-top: 4px; font-size: 0.78rem; color: var(--muted);"></div>
         </div>
       </section>
 
       <!-- Serviços Disponíveis para Aceitar -->
       <section class="card">
-        <div class="title">Serviços Disponíveis</div>
-        <p class="subtitle">Aceite um serviço para confirmar o atendimento e atualizar seu registro de último serviço.</p>
+        <div class="title">Serviços Disponíveis para o Seu Tipo de Serviço</div>
+        <p class="subtitle">Exibindo solicitações compatíveis com o seu tipo de serviço (Limpeza Geral / Manutenção geral). Estimativa de repasse considera comissão de referência de 12%.</p>
         <div id="servicosDisponiveisList"></div>
       </section>
 
       <!-- Serviços Aceitos / Fechados -->
       <section class="card">
-        <div class="title">Meus Serviços Aceitos & Fechados</div>
+        <div class="title">Meus Serviços Aceitos &amp; Fechados</div>
         <p class="subtitle">Ao fechar um serviço concluído, o valor entra no seu Ganho Total acumulado.</p>
         <div id="meusServicosList"></div>
       </section>
@@ -487,8 +579,9 @@
   </main>
 
   <script>
-    const GOOGLE_SHEETS_API_URL = "https://script.google.com/macros/s/AKfycbyl4COwJ1JneX_UTdFg45rsiOYoV3X0UswYgGdyYhXv8sahmneelcvZB1103Ajl4Vp-/exec";
-    const PRO_SESSION_KEY = "larlimpo_diarista_sessao";
+    const GOOGLE_SHEETS_API_URL = "https://script.google.com/macros/s/AKfycbxzBjLPG3xb4vx6t0WgsEP3nkyvKLtx1lCv3UlZN7dd6HYOmgvBc4cDTKl6u40c7mV1/exec";
+    const PRO_SESSION_KEY = "dm_sj_prestadora_sessao";
+    const COMISSAO_REFERENCIA = 0.12;
 
     let currentPro = null;
     let servicosDisponiveis = [];
@@ -510,6 +603,35 @@
 
     function formatBRL(v) {
       return (Number(v) || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function normalizarTipoServico(val) {
+      const s = String(val || "").trim().toLowerCase();
+      if (!s) return "";
+      if (s.includes("manuten")) return "Manutenção geral";
+      if (s.includes("limpeza")) return "Limpeza Geral";
+      return String(val || "").trim();
+    }
+
+    function obterTiposPrestador(pro) {
+      const fonte = pro?.tipo_de_servico || pro?.categorias || "";
+      let lista = [];
+      if (Array.isArray(fonte)) {
+        lista = fonte;
+      } else if (typeof fonte === "string" && fonte.trim()) {
+        lista = fonte.split(/[,;/|]+/).map((s) => s.trim()).filter(Boolean);
+      }
+      const normalizados = [...new Set(lista.map(normalizarTipoServico).filter(Boolean))];
+      return normalizados.length ? normalizados : ["Limpeza Geral"];
+    }
+
+    function filtrarServicosCompativeis(lista, tiposPrestador) {
+      const setTipos = new Set((tiposPrestador || []).map((t) => t.toLowerCase()));
+      return (lista || []).filter((srv) => {
+        const tipoSrv = normalizarTipoServico(srv.tipo_de_servico || srv.tipo_servico || "");
+        if (!tipoSrv) return true;
+        return setTipos.has(tipoSrv.toLowerCase());
+      });
     }
 
     function showBoxFeedback(el, msg, type) {
@@ -711,14 +833,14 @@
       return null;
     }
 
-    async function atualizarDistanciasServicos() {
-      const endDiarista = currentPro?.endereco || "";
-      if (!endDiarista || !servicosDisponiveis.length) return;
+    async function atualizarDistanciasServicos(listaExibida) {
+      const endPrestador = currentPro?.endereco || "";
+      if (!endPrestador || !listaExibida.length) return;
 
-      const origem = await geocodeEndereco(endDiarista);
+      const origem = await geocodeEndereco(endPrestador);
       if (!origem) return;
 
-      for (const srv of servicosDisponiveis) {
+      for (const srv of listaExibida) {
         const badgeEl = document.getElementById(`dist_${srv.agendamento_id}`);
         if (!srv.endereco_cliente) {
           if (badgeEl) badgeEl.textContent = "";
@@ -740,13 +862,20 @@
     function renderPainelDiarista() {
       if (!currentPro) return;
 
-      const fallbackAvatar = `https://ui-avatars.com/api/?name=${encodeURIComponent(currentPro.nome || "Diarista")}&background=ccfbf1&color=115e59&bold=true`;
+      const fallbackAvatar = `https://ui-avatars.com/api/?name=${encodeURIComponent(currentPro.nome || "Prestador")}&background=ccfbf1&color=115e59&bold=true`;
       const fotoEl = document.getElementById("proFoto");
       fotoEl.src = currentPro.foto && String(currentPro.foto).trim() ? currentPro.foto : fallbackAvatar;
       fotoEl.onerror = () => { fotoEl.src = fallbackAvatar; };
 
-      document.getElementById("proNome").textContent = currentPro.nome || "Prestadora";
+      document.getElementById("proNome").textContent = currentPro.nome || "Prestador";
       document.getElementById("proId").textContent = `ID: ${currentPro.id || "—"}`;
+
+      const tiposExecuta = obterTiposPrestador(currentPro);
+      document.getElementById("proTipoServicoTags").innerHTML = tiposExecuta
+        .map((t) => `<span class="cat-tag">${t}</span>`)
+        .join("");
+      document.getElementById("proTipoServicoResumo").textContent = `Executa: ${tiposExecuta.join(" e ")}`;
+
       document.getElementById("proGanhoTotal").textContent = formatBRL(currentPro.ganho_total);
       document.getElementById("proMedia").textContent = `★ ${Number(currentPro.media_avaliacoes || 5).toFixed(1)}`;
 
@@ -754,7 +883,11 @@
       document.getElementById("proTempoSemAceitar").textContent = tempoInfo.resumoCurto;
       document.getElementById("proUltimoServicoDetalhe").textContent = tempoInfo.detalhe;
 
-      document.getElementById("proCurriculoTexto").textContent = currentPro.curriculo || "Currículo não informado.";
+      document.getElementById("proCurriculoTexto").textContent = currentPro.curriculo || "Experiência não informada.";
+
+      const matEl = document.getElementById("proMateriaisStatus");
+      matEl.textContent = `Materiais e equipamentos: ${currentPro.materiais || "A combinar com o contratante"}`;
+
       const antEl = document.getElementById("proAntecedentesStatus");
       if (currentPro.antecedentes_nome) {
         antEl.textContent = `Antecedentes criminais anexados: ${currentPro.antecedentes_nome}`;
@@ -762,32 +895,42 @@
         antEl.textContent = "Antecedentes criminais: não anexado (opcional)";
       }
 
-      const dispContainer = document.getElementById("servicosDisponiveisList");
-      if (!servicosDisponiveis.length) {
-        dispContainer.innerHTML = `<p style="font-size: 0.85rem; color: var(--muted);">Nenhum serviço aguardando profissional no momento.</p>`;
-      } else {
-        dispContainer.innerHTML = servicosDisponiveis.map((srv) => `
-          <div class="job-card">
-            <div class="job-top">
-              <strong>${srv.data_servico || "Data a combinar"} • ${formatBRL(srv.valor_diaria)}</strong>
-              <span class="pill aberto">Disponível</span>
-            </div>
-            <div style="font-size: 0.82rem; color: var(--muted); margin-bottom: 4px;">
-              Cliente: <strong>${srv.cliente_nome || "Cliente"}</strong> • Modalidade: ${srv.modalidade || "Avulsa"}
-            </div>
-            <div style="font-size: 0.82rem; color: var(--text); margin-bottom: 8px;">
-              📍 Endereço: <strong>${srv.endereco_cliente || "Endereço não informado"}</strong>
-              <span id="dist_${srv.agendamento_id}" style="display: inline-block; margin-left: 4px; font-size: 0.76rem; font-weight: 700; color: var(--primary-dark);">
-                ${currentPro?.endereco && srv.endereco_cliente ? "• Calculando distância..." : ""}
-              </span>
-            </div>
-            <button type="button" class="btn-primary" style="padding: 9px 12px;" onclick="aceitarServico('${srv.agendamento_id}')">
-              Aceitar Serviço
-            </button>
-          </div>
-        `).join("");
+      const disponiveisFiltrados = filtrarServicosCompativeis(servicosDisponiveis, tiposExecuta);
 
-        atualizarDistanciasServicos();
+      const dispContainer = document.getElementById("servicosDisponiveisList");
+      if (!disponiveisFiltrados.length) {
+        dispContainer.innerHTML = `<p style="font-size: 0.85rem; color: var(--muted);">Nenhum serviço disponível para <strong>${tiposExecuta.join(" / ")}</strong> no momento.</p>`;
+      } else {
+        dispContainer.innerHTML = disponiveisFiltrados.map((srv) => {
+          const valorBruto = Number(srv.valor_diaria) || 0;
+          const repasseEstimado = valorBruto * (1 - COMISSAO_REFERENCIA);
+          const tipoSrv = normalizarTipoServico(srv.tipo_de_servico || srv.tipo_servico || "") || "Limpeza Geral";
+          return `
+            <div class="job-card">
+              <div class="job-top">
+                <strong>${srv.data_servico || "Data a combinar"} • ${formatBRL(valorBruto)}</strong>
+                <span class="pill aberto">${tipoSrv}</span>
+              </div>
+              <div style="font-size: 0.82rem; color: var(--muted); margin-bottom: 4px;">
+                Contratante: <strong>${srv.cliente_nome || "Contratante"}</strong> • Tipo de serviço: <strong>${tipoSrv}</strong> • Modalidade: ${srv.modalidade || "Avulsa"}
+              </div>
+              <div style="font-size: 0.78rem; color: var(--primary-dark); font-weight: 600; margin-bottom: 4px;">
+                Repasse estimado (ref. 12%): <strong>${formatBRL(repasseEstimado)}</strong>
+              </div>
+              <div style="font-size: 0.82rem; color: var(--text); margin-bottom: 8px;">
+                📍 Endereço: <strong>${srv.endereco_cliente || "Endereço não informado"}</strong>
+                <span id="dist_${srv.agendamento_id}" style="display: inline-block; margin-left: 4px; font-size: 0.76rem; font-weight: 700; color: var(--primary-dark);">
+                  ${currentPro?.endereco && srv.endereco_cliente ? "• Calculando distância..." : ""}
+                </span>
+              </div>
+              <button type="button" class="btn-primary" style="padding: 9px 12px;" onclick="aceitarServico('${srv.agendamento_id}')">
+                Aceitar Serviço
+              </button>
+            </div>
+          `;
+        }).join("");
+
+        atualizarDistanciasServicos(disponiveisFiltrados);
       }
 
       const meusContainer = document.getElementById("meusServicosList");
@@ -796,6 +939,7 @@
       } else {
         meusContainer.innerHTML = meusServicos.map((srv) => {
           const concluido = String(srv.status || "").toUpperCase() === "CONCLUIDO";
+          const tipoSrv = normalizarTipoServico(srv.tipo_de_servico || srv.tipo_servico || "") || "Limpeza Geral";
           return `
             <div class="job-card">
               <div class="job-top">
@@ -803,7 +947,7 @@
                 <span class="pill ${concluido ? "concluido" : "confirmado"}">${concluido ? "Fechado / Concluído" : "Confirmado"}</span>
               </div>
               <div style="font-size: 0.82rem; color: var(--muted); margin-bottom: 8px;">
-                Cliente: <strong>${srv.cliente_nome || "Cliente"}</strong> • Modalidade: ${srv.modalidade || "Avulsa"}
+                Contratante: <strong>${srv.cliente_nome || "Contratante"}</strong> • Tipo de serviço: <strong>${tipoSrv}</strong> • Modalidade: ${srv.modalidade || "Avulsa"}
               </div>
               ${!concluido ? `
                 <button type="button" class="btn-outline" onclick="fecharServico('${srv.agendamento_id}')">
@@ -824,7 +968,7 @@
       const res = await fetch(url);
       const data = await res.json();
       if (!data.ok || !data.diarista) {
-        throw new Error(data.error || "Prestadora não encontrada.");
+        throw new Error(data.error || "Prestador(a) não encontrado(a).");
       }
 
       currentPro = data.diarista;
@@ -918,12 +1062,23 @@
 
       const nome = document.getElementById("cadNome").value.trim();
       const cpf = onlyDigits(document.getElementById("cadCpf").value);
+      const email = document.getElementById("cadEmail").value.trim();
       const telefone = onlyDigits(document.getElementById("cadTel").value);
       const endereco = document.getElementById("cadEndereco").value.trim();
+      const materiais = document.getElementById("cadMateriais").value;
       const curriculo = document.getElementById("cadCurriculo").value.trim();
+      const aceitouRegras = document.getElementById("cadDeclaracao").checked;
 
-      if (!nome || cpf.length !== 11 || telefone.length < 10 || !curriculo) {
-        showBoxFeedback(fb, "Preencha nome, CPF (11 dígitos), WhatsApp e currículo.", "err");
+      const tiposSelecionados = Array.from(
+        document.querySelectorAll('input[name="cadTipoServico"]:checked')
+      ).map((el) => normalizarTipoServico(el.value));
+
+      if (!nome || cpf.length !== 11 || telefone.length < 10 || !curriculo || !tiposSelecionados.length || !aceitouRegras) {
+        showBoxFeedback(
+          fb,
+          "Preencha nome, CPF (11 dígitos), WhatsApp, selecione Limpeza Geral e/ou Manutenção geral, experiência e aceite das regras.",
+          "err"
+        );
         return;
       }
 
@@ -931,12 +1086,17 @@
       btn.textContent = "Cadastrando...";
 
       try {
+        const tipoServicoTexto = tiposSelecionados.join(", ");
         const payload = {
           action: "cadastrar_diarista",
           nome,
           cpf,
+          email,
           telefone,
           endereco,
+          tipo_de_servico: tipoServicoTexto,
+          categorias: tiposSelecionados,
+          materiais,
           foto: fotoBase64 || "",
           curriculo,
           antecedentes_nome: antecedentesAnexo.nome || "",

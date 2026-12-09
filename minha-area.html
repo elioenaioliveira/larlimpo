@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Minha Área — LarLimpo Já</title>
+  <title>Minha Área — Dona Maria &amp; Seu João</title>
   <style>
     :root {
       --primary: #0f766e;
@@ -55,7 +55,7 @@
 
     .brand {
       font-weight: 800;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       color: var(--primary-dark);
       text-decoration: none;
     }
@@ -109,7 +109,7 @@
       margin-bottom: 5px;
     }
 
-    input, textarea {
+    input, select, textarea {
       width: 100%;
       padding: 11px 12px;
       border: 1px solid var(--border);
@@ -120,7 +120,7 @@
       color: var(--text);
     }
 
-    input:focus, textarea:focus {
+    input:focus, select:focus, textarea:focus {
       outline: none;
       border-color: var(--primary);
     }
@@ -449,13 +449,93 @@
     .hidden {
       display: none;
     }
+
+    /* Pop-up de Carregamento com Barra Transversal */
+    .loading-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      z-index: 90;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .loading-backdrop.hidden {
+      display: none;
+    }
+
+    .loading-modal {
+      width: 100%;
+      max-width: 390px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 20px 44px rgba(15, 23, 42, 0.28);
+      text-align: center;
+    }
+
+    .loading-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .loading-phrase {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 14px;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .transverse-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .transverse-bar {
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary-dark), var(--primary), #2dd4bf);
+      border-radius: 999px;
+      position: absolute;
+      left: -45%;
+      animation: transverseSweep 1.15s infinite ease-in-out;
+    }
+
+    @keyframes transverseSweep {
+      0% {
+        left: -45%;
+      }
+      50% {
+        left: 35%;
+      }
+      100% {
+        left: 100%;
+      }
+    }
   </style>
 </head>
 <body>
   <header>
     <div class="header-inner">
-      <a href="index.html" class="brand">✦ LarLimpo Já</a>
-      <span class="badge-app">Área do Cliente</span>
+      <a href="index.html" class="brand">✦ Dona Maria &amp; Seu João</a>
+      <span class="badge-app">Área do Cliente • PF/PJ</span>
     </div>
   </header>
 
@@ -463,12 +543,12 @@
     <!-- LOGIN -->
     <section class="card" id="loginSection">
       <div class="title">Acessar Minha Área</div>
-      <p class="subtitle">Entre com o CPF e o WhatsApp cadastrados no seu agendamento.</p>
+      <p class="subtitle">Entre com o CPF ou CNPJ e o WhatsApp cadastrados para contratar <strong>Limpeza Geral</strong> ou <strong>Manutenção geral</strong>.</p>
 
       <form id="loginForm">
         <div class="field">
-          <label for="loginCpf">CPF</label>
-          <input type="text" id="loginCpf" placeholder="000.000.000-00" maxlength="14" inputmode="numeric" required />
+          <label for="loginCpf">CPF ou CNPJ</label>
+          <input type="text" id="loginCpf" placeholder="000.000.000-00 ou 00.000.000/0001-00" maxlength="18" inputmode="numeric" required />
         </div>
         <div class="field">
           <label for="loginTelefone">WhatsApp</label>
@@ -517,7 +597,7 @@
             <span class="info-val" id="userUltimoPagamento">—</span>
           </div>
           <div class="info-row">
-            <span class="info-label">CPF • WhatsApp</span>
+            <span class="info-label">CPF/CNPJ • WhatsApp</span>
             <span class="info-val" id="userDocs">—</span>
           </div>
           <div class="info-row">
@@ -541,11 +621,18 @@
 
           <div id="stepBooking1">
             <div class="field">
+              <label for="mTipoServico">Tipo de serviço desejado</label>
+              <select id="mTipoServico" required>
+                <option value="Limpeza Geral">Limpeza Geral</option>
+                <option value="Manutenção geral">Manutenção geral</option>
+              </select>
+            </div>
+            <div class="field">
               <label for="mDataServico">Data desejada</label>
               <input type="date" id="mDataServico" required />
             </div>
             <div class="field">
-              <label for="mValorDiaria">Valor da diária (R$)</label>
+              <label for="mValorDiaria">Valor da diária / serviço (R$)</label>
               <input type="number" id="mValorDiaria" value="210" min="50" step="5" required />
             </div>
             <button type="button" class="btn-primary" id="btnIrPasso2MinhaArea">Continuar para Dados Pessoais →</button>
@@ -553,7 +640,7 @@
 
           <div id="stepBooking2" class="hidden">
             <div class="field">
-              <label for="mNome">Nome completo</label>
+              <label for="mNome">Nome completo ou Razão Social</label>
               <input type="text" id="mNome" required />
             </div>
             <div class="field">
@@ -600,15 +687,15 @@
 
       <!-- Meus Atendimentos e Avaliação da Profissional -->
       <section class="card">
-        <div class="title">Meus Atendimentos & Avaliações</div>
-        <p class="subtitle">Acompanhe diárias marcadas e avalie a profissional após o atendimento.</p>
+        <div class="title">Meus Atendimentos &amp; Avaliações</div>
+        <p class="subtitle">Acompanhe serviços marcados e avalie o profissional após o atendimento.</p>
         <div id="agendamentosList"></div>
       </section>
 
       <!-- Calendário de Agendamentos -->
       <section class="card" id="calendarSection">
         <div class="title">Calendário de Agendamentos</div>
-        <p class="subtitle">Toque no evento marcado na data para ver o status de confirmação ou a ficha da profissional.</p>
+        <p class="subtitle">Toque no evento marcado na data para ver o status de confirmação ou a ficha do profissional.</p>
 
         <div class="cal-header">
           <button type="button" class="btn-outline" id="btnPrevMonth">‹ Mês</button>
@@ -641,7 +728,7 @@
       <div class="stars-picker" id="starSelector"></div>
       <div class="field">
         <label for="ratingComment">Comentário (opcional)</label>
-        <textarea id="ratingComment" rows="3" placeholder="Como foi a limpeza, pontualidade e cuidado?"></textarea>
+        <textarea id="ratingComment" rows="3" placeholder="Como foi a limpeza, manutenção, pontualidade e cuidado?"></textarea>
       </div>
       <button type="button" class="btn-primary" id="btnEnviarAvaliacao">Enviar Avaliação</button>
       <div id="ratingFeedback" class="feedback hidden"></div>
@@ -659,9 +746,57 @@
     </div>
   </div>
 
+  <!-- Pop-up de Carregamento com Barra Transversal e Frases Aleatórias -->
+  <div class="loading-backdrop hidden" id="loadingModalBackdrop" role="status" aria-live="polite" aria-busy="true">
+    <div class="loading-modal">
+      <span class="loading-badge">Dona Maria &amp; Seu João • Processando</span>
+      <p class="loading-phrase" id="loadingPhraseText">Dona Maria está organizando a casa...</p>
+      <div class="transverse-track">
+        <div class="transverse-bar"></div>
+      </div>
+    </div>
+  </div>
+
 <script>
-    const GOOGLE_SHEETS_API_URL = "https://script.google.com/macros/s/AKfycbyl4COwJ1JneX_UTdFg45rsiOYoV3X0UswYgGdyYhXv8sahmneelcvZB1103Ajl4Vp-/exec";
+    const GOOGLE_SHEETS_API_URL = "https://script.google.com/macros/s/AKfycbxzBjLPG3xb4vx6t0WgsEP3nkyvKLtx1lCv3UlZN7dd6HYOmgvBc4cDTKl6u40c7mV1/exec";
     const STORAGE_KEY = "larlimpo_cliente_sessao";
+
+    const FRASES_CARREGAMENTO = [
+      "Dona Maria está organizando a casa...",
+      "Seu João está tirando o vazamento...",
+      "Dona Maria está deixando tudo brilhando para você...",
+      "Seu João está conferindo os detalhes do serviço...",
+      "Dona Maria está separando os materiais de limpeza...",
+      "Seu João está alinhando a agenda da região...",
+      "Dona Maria está cuidando da conservação do ambiente...",
+      "Seu João está preparando o apoio geral do dia...",
+      "Dona Maria está confirmando os horários com carinho...",
+      "Seu João está garantindo que tudo fique em ordem..."
+    ];
+
+    let loadingCount = 0;
+    const loadingBackdrop = document.getElementById("loadingModalBackdrop");
+    const loadingPhraseEl = document.getElementById("loadingPhraseText");
+
+    function mostrarCarregamento(fraseCustom) {
+      loadingCount++;
+      if (loadingPhraseEl) {
+        if (fraseCustom) {
+          loadingPhraseEl.textContent = fraseCustom;
+        } else {
+          const idx = Math.floor(Math.random() * FRASES_CARREGAMENTO.length);
+          loadingPhraseEl.textContent = FRASES_CARREGAMENTO[idx];
+        }
+      }
+      loadingBackdrop?.classList.remove("hidden");
+    }
+
+    function esconderCarregamento() {
+      loadingCount = Math.max(0, loadingCount - 1);
+      if (loadingCount === 0) {
+        loadingBackdrop?.classList.add("hidden");
+      }
+    }
 
     let currentUser = null;
     let currentAgendamentos = [];
@@ -685,6 +820,14 @@
       return (Number(v) || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
     }
 
+    function normalizarTipoServico(val) {
+      const s = String(val || "").trim().toLowerCase();
+      if (!s) return "Limpeza Geral";
+      if (s.includes("manuten")) return "Manutenção geral";
+      if (s.includes("limpeza")) return "Limpeza Geral";
+      return String(val || "").trim();
+    }
+
     function showLoginFeedback(msg, type) {
       if (!loginFeedback) return;
       loginFeedback.textContent = msg;
@@ -693,11 +836,19 @@
     }
 
     document.getElementById("loginCpf")?.addEventListener("input", (e) => {
-      let v = onlyDigits(e.target.value).slice(0, 11);
-      v = v.replace(/(\d{3})(\d)/, "$1.$2");
-      v = v.replace(/(\d{3})(\d)/, "$1.$2");
-      v = v.replace(/(\d{3})(\d{1,2})$/, "$1-$2");
-      e.target.value = v;
+      const digits = onlyDigits(e.target.value).slice(0, 14);
+      if (digits.length <= 11) {
+        let v = digits.replace(/(\d{3})(\d)/, "$1.$2");
+        v = v.replace(/(\d{3})(\d)/, "$1.$2");
+        v = v.replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+        e.target.value = v;
+      } else {
+        let v = digits.replace(/^(\d{2})(\d)/, "$1.$2");
+        v = v.replace(/^(\d{2})\.(\d{3})(\d)/, "$1.$2.$3");
+        v = v.replace(/\.(\d{3})(\d)/, ".$1/$2");
+        v = v.replace(/(\d{4})(\d)/, "$1-$2");
+        e.target.value = v;
+      }
     });
 
     document.getElementById("loginTelefone")?.addEventListener("input", (e) => {
@@ -725,17 +876,21 @@
     }
 
     window.abrirModalAvaliacao = function (agendamentoId, diaristaNome) {
-      activeRatingAgendamentoId = agendamentoId;
-      activeRatingDiaristaNome = diaristaNome || "Profissional LarLimpo";
-      selectedStars = 5;
-      const nomeEl = document.getElementById("ratingProNome");
-      const commentEl = document.getElementById("ratingComment");
-      const fbEl = document.getElementById("ratingFeedback");
-      if (nomeEl) nomeEl.textContent = `Avaliando: ${activeRatingDiaristaNome}`;
-      if (commentEl) commentEl.value = "";
-      if (fbEl) fbEl.classList.add("hidden");
-      renderStarButtons();
-      document.getElementById("ratingModal")?.classList.remove("hidden");
+      mostrarCarregamento();
+      setTimeout(() => {
+        activeRatingAgendamentoId = agendamentoId;
+        activeRatingDiaristaNome = diaristaNome || "Profissional Dona Maria & Seu João";
+        selectedStars = 5;
+        const nomeEl = document.getElementById("ratingProNome");
+        const commentEl = document.getElementById("ratingComment");
+        const fbEl = document.getElementById("ratingFeedback");
+        if (nomeEl) nomeEl.textContent = `Avaliando: ${activeRatingDiaristaNome}`;
+        if (commentEl) commentEl.value = "";
+        if (fbEl) fbEl.classList.add("hidden");
+        renderStarButtons();
+        document.getElementById("ratingModal")?.classList.remove("hidden");
+        esconderCarregamento();
+      }, 220);
     };
 
     document.getElementById("btnCancelarAvaliacao")?.addEventListener("click", () => {
@@ -748,6 +903,7 @@
       const fb = document.getElementById("ratingFeedback");
       const comentario = document.getElementById("ratingComment")?.value.trim() || "";
 
+      mostrarCarregamento();
       try {
         const res = await fetch(GOOGLE_SHEETS_API_URL, {
           method: "POST",
@@ -777,11 +933,14 @@
           fb.className = "feedback err";
           fb.classList.remove("hidden");
         }
+      } finally {
+        esconderCarregamento();
       }
     });
 
     window.concluirAtendimento = async function (agendamentoId) {
       if (!currentUser) return;
+      mostrarCarregamento();
       try {
         const res = await fetch(GOOGLE_SHEETS_API_URL, {
           method: "POST",
@@ -799,6 +958,8 @@
         }
       } catch (err) {
         alert("Erro ao atualizar atendimento.");
+      } finally {
+        esconderCarregamento();
       }
     };
 
@@ -821,11 +982,12 @@
 
       const st = String(ag.status || "AGENDADO").toUpperCase();
       const confirmado = Boolean(ag.confirmado) || st === "CONFIRMADO" || st === "CONCLUIDO";
-      const proNome = ag.diarista_nome || "Profissional LarLimpo";
+      const proNome = ag.diarista_nome || "Profissional Dona Maria & Seu João";
       const proId = ag.diarista_id || "—";
       const proMedia = ag.diarista_media != null ? `★ ${Number(ag.diarista_media).toFixed(1)}` : "★ 5.0";
       const avatarFallback = `https://ui-avatars.com/api/?name=${encodeURIComponent(proNome)}&background=ccfbf1&color=115e59&bold=true`;
       const proFoto = ag.diarista_foto && String(ag.diarista_foto).trim() ? ag.diarista_foto : avatarFallback;
+      const tipoSrv = normalizarTipoServico(ag.tipo_de_servico || ag.tipo_servico || "");
 
       if (titleEl) titleEl.textContent = `Agendamento • ${ag.data_servico || "Data"}`;
 
@@ -833,11 +995,11 @@
         <div class="info-list" style="margin-bottom: 12px;">
           <div class="info-row">
             <span class="info-label">Status</span>
-            <span class="info-val">${confirmado ? "Profissional Confirmada" : "Aguardando confirmar o profissional"}</span>
+            <span class="info-val">${confirmado ? "Profissional Confirmado(a)" : "Aguardando confirmar o profissional"}</span>
           </div>
           <div class="info-row">
-            <span class="info-label">Modalidade & Valor</span>
-            <span class="info-val">${ag.modalidade || "Avulsa"} • ${formatBRL(ag.valor_diaria)}</span>
+            <span class="info-label">Tipo de Serviço • Modalidade &amp; Valor</span>
+            <span class="info-val">${tipoSrv} • ${ag.modalidade || "Avulsa"} • ${formatBRL(ag.valor_diaria)}</span>
           </div>
         </div>
         ${confirmado ? `
@@ -850,7 +1012,7 @@
           </div>
         ` : `
           <div class="feedback" style="background: #fffbeb; color: #92400e;">
-            Assim que uma prestadora aceitar este serviço no painel, os dados e a foto dela aparecerão aqui.
+            Assim que um(a) profissional de <strong>${tipoSrv}</strong> aceitar este serviço no painel, os dados e a foto aparecerão aqui.
           </div>
         `}
       `;
@@ -922,13 +1084,21 @@
     }
 
     document.getElementById("btnPrevMonth")?.addEventListener("click", () => {
-      calendarCursor.setMonth(calendarCursor.getMonth() - 1);
-      renderCalendario();
+      mostrarCarregamento();
+      setTimeout(() => {
+        calendarCursor.setMonth(calendarCursor.getMonth() - 1);
+        renderCalendario();
+        esconderCarregamento();
+      }, 180);
     });
 
     document.getElementById("btnNextMonth")?.addEventListener("click", () => {
-      calendarCursor.setMonth(calendarCursor.getMonth() + 1);
-      renderCalendario();
+      mostrarCarregamento();
+      setTimeout(() => {
+        calendarCursor.setMonth(calendarCursor.getMonth() + 1);
+        renderCalendario();
+        esconderCarregamento();
+      }, 180);
     });
 
     function renderLoggedArea(user, agendamentos) {
@@ -968,8 +1138,9 @@
             const isConcluido = st === "CONCLUIDO";
             const badgeClass = isConcluido ? "concluido" : (st === "CONFIRMADO" ? "confirmado" : "aberto");
             const badgeLabel = isConcluido ? "Concluído" : (st === "CONFIRMADO" ? "Confirmado" : "Aguardando Profissional");
-            const proNome = ag.diarista_nome || "Profissional LarLimpo";
+            const proNome = ag.diarista_nome || "Profissional Dona Maria & Seu João";
             const jaAvaliou = Boolean(ag.avaliacao_estrelas);
+            const tipoSrv = normalizarTipoServico(ag.tipo_de_servico || ag.tipo_servico || "");
 
             return `
               <div class="booking-item">
@@ -978,7 +1149,7 @@
                   <span class="status-badge ${badgeClass}">${badgeLabel}</span>
                 </div>
                 <div style="font-size: 0.82rem; color: var(--muted); margin-bottom: 8px;">
-                  Modalidade: <strong>${ag.modalidade || "Avulsa"}</strong> • Profissional: <strong>${proNome}</strong>
+                  Tipo: <strong>${tipoSrv}</strong> • Modalidade: <strong>${ag.modalidade || "Avulsa"}</strong> • Profissional: <strong>${proNome}</strong>
                 </div>
                 <div style="display: flex; gap: 8px; flex-wrap: wrap;">
                   ${!isConcluido ? `
@@ -1008,29 +1179,34 @@
     }
 
     async function atualizarDadosCliente(cpf, telefone) {
-      const url = `${GOOGLE_SHEETS_API_URL}?action=login&cpf=${encodeURIComponent(onlyDigits(cpf))}&telefone=${encodeURIComponent(onlyDigits(telefone))}`;
-      const res = await fetch(url);
-      const data = await res.json();
-      if (!data.ok || !data.user) {
-        throw new Error(data.error || "Não foi possível atualizar os dados.");
-      }
+      mostrarCarregamento();
+      try {
+        const url = `${GOOGLE_SHEETS_API_URL}?action=login&cpf=${encodeURIComponent(onlyDigits(cpf))}&telefone=${encodeURIComponent(onlyDigits(telefone))}`;
+        const res = await fetch(url);
+        const data = await res.json();
+        if (!data.ok || !data.user) {
+          throw new Error(data.error || "Não foi possível atualizar os dados.");
+        }
 
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({
-        user: data.user,
-        agendamentos: data.agendamentos || []
-      }));
-      renderLoggedArea(data.user, data.agendamentos || []);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          user: data.user,
+          agendamentos: data.agendamentos || []
+        }));
+        renderLoggedArea(data.user, data.agendamentos || []);
+      } finally {
+        esconderCarregamento();
+      }
     }
 
     loginForm?.addEventListener("submit", async (e) => {
       e.preventDefault();
       loginFeedback?.classList.add("hidden");
 
-      const cpf = onlyDigits(document.getElementById("loginCpf")?.value);
+      const docDigits = onlyDigits(document.getElementById("loginCpf")?.value);
       const tel = onlyDigits(document.getElementById("loginTelefone")?.value);
 
-      if (cpf.length !== 11 || tel.length < 10) {
-        showLoginFeedback("Informe um CPF válido (11 dígitos) e WhatsApp com DDD.", "err");
+      if ((docDigits.length !== 11 && docDigits.length !== 14) || tel.length < 10) {
+        showLoginFeedback("Informe um CPF (11 dígitos) ou CNPJ (14 dígitos) e WhatsApp com DDD.", "err");
         return;
       }
 
@@ -1040,7 +1216,7 @@
       }
 
       try {
-        await atualizarDadosCliente(cpf, tel);
+        await atualizarDadosCliente(docDigits, tel);
       } catch (err) {
         showLoginFeedback(err.message || "Erro ao consultar a planilha.", "err");
       } finally {
@@ -1061,12 +1237,16 @@
     });
 
     document.getElementById("btnSair")?.addEventListener("click", () => {
-      localStorage.removeItem(STORAGE_KEY);
-      currentUser = null;
-      currentAgendamentos = [];
-      document.getElementById("areaBookingBox")?.classList.add("hidden");
-      loggedSection?.classList.add("hidden");
-      loginSection?.classList.remove("hidden");
+      mostrarCarregamento();
+      setTimeout(() => {
+        localStorage.removeItem(STORAGE_KEY);
+        currentUser = null;
+        currentAgendamentos = [];
+        document.getElementById("areaBookingBox")?.classList.add("hidden");
+        loggedSection?.classList.add("hidden");
+        loginSection?.classList.remove("hidden");
+        esconderCarregamento();
+      }, 220);
     });
 
     // Agendamento em etapas dentro da própria minha-area.html
@@ -1077,19 +1257,27 @@
 
     document.getElementById("btnAbrirAgendarAqui")?.addEventListener("click", () => {
       if (!areaBookingBox) return;
-      if (currentUser) {
-        const nomeEl = document.getElementById("mNome");
-        const telEl = document.getElementById("mTelefone");
-        const endEl = document.getElementById("mEndereco");
-        if (nomeEl) nomeEl.value = currentUser.nome || "";
-        if (telEl) telEl.value = currentUser.telefone || "";
-        if (endEl) endEl.value = currentUser.endereco || "";
+      if (currentUser && currentUser.validado && String(currentUser.validado).toUpperCase() === "NAO") {
+        alert("Sua conta ainda aguarda validação do código enviado por e-mail antes de contratar serviços.");
+        return;
       }
-      stepBooking1?.classList.remove("hidden");
-      stepBooking2?.classList.add("hidden");
-      stepBooking3?.classList.add("hidden");
-      areaBookingBox.classList.remove("hidden");
-      areaBookingBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      mostrarCarregamento();
+      setTimeout(() => {
+        if (currentUser) {
+          const nomeEl = document.getElementById("mNome");
+          const telEl = document.getElementById("mTelefone");
+          const endEl = document.getElementById("mEndereco");
+          if (nomeEl) nomeEl.value = currentUser.nome || "";
+          if (telEl) telEl.value = currentUser.telefone || "";
+          if (endEl) endEl.value = currentUser.endereco || "";
+        }
+        stepBooking1?.classList.remove("hidden");
+        stepBooking2?.classList.add("hidden");
+        stepBooking3?.classList.add("hidden");
+        areaBookingBox.classList.remove("hidden");
+        areaBookingBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        esconderCarregamento();
+      }, 220);
     });
 
     document.getElementById("btnFecharAgendarAqui")?.addEventListener("click", () => {
@@ -1097,12 +1285,21 @@
     });
 
     document.getElementById("btnIrPasso2MinhaArea")?.addEventListener("click", () => {
+      const tipoServico = normalizarTipoServico(document.getElementById("mTipoServico")?.value);
+      if (!tipoServico) {
+        alert("Selecione o tipo de serviço (Limpeza Geral ou Manutenção geral).");
+        return;
+      }
       if (!document.getElementById("mDataServico")?.value) {
         alert("Escolha a data desejada.");
         return;
       }
-      stepBooking1?.classList.add("hidden");
-      stepBooking2?.classList.remove("hidden");
+      mostrarCarregamento();
+      setTimeout(() => {
+        stepBooking1?.classList.add("hidden");
+        stepBooking2?.classList.remove("hidden");
+        esconderCarregamento();
+      }, 180);
     });
 
     document.getElementById("btnVoltarPasso1MinhaArea")?.addEventListener("click", () => {
@@ -1118,10 +1315,14 @@
         alert("Preencha nome, WhatsApp e endereço.");
         return;
       }
-      const titularEl = document.getElementById("mTitular");
-      if (titularEl && !titularEl.value.trim()) titularEl.value = nome;
-      stepBooking2?.classList.add("hidden");
-      stepBooking3?.classList.remove("hidden");
+      mostrarCarregamento();
+      setTimeout(() => {
+        const titularEl = document.getElementById("mTitular");
+        if (titularEl && !titularEl.value.trim()) titularEl.value = nome;
+        stepBooking2?.classList.add("hidden");
+        stepBooking3?.classList.remove("hidden");
+        esconderCarregamento();
+      }, 180);
     });
 
     document.getElementById("btnVoltarPasso2MinhaArea")?.addEventListener("click", () => {
@@ -1152,7 +1353,9 @@
         btn.textContent = "Salvando...";
       }
 
+      mostrarCarregamento();
       try {
+        const tipoServico = normalizarTipoServico(document.getElementById("mTipoServico")?.value);
         const valorDiaria = Number(document.getElementById("mValorDiaria")?.value) || 210;
         const nomeVal = document.getElementById("mNome")?.value.trim() || currentUser?.nome || "Cliente";
         const telVal = document.getElementById("mTelefone")?.value.trim() || currentUser?.telefone || "";
@@ -1167,6 +1370,7 @@
             valor: valorDiaria,
             metodo: "cartao",
             parcelas: 1,
+            tipo_de_servico: tipoServico,
             modalidade_contratada: currentUser?.modalidade_contratada || "Avulsa",
             cliente: { nome: nomeVal, cpf: cpfVal, telefone: telVal },
             cartao: {
@@ -1187,6 +1391,7 @@
           nome: nomeVal,
           cpf: cpfVal,
           telefone: telVal,
+          tipo_de_servico: tipoServico,
           modalidade_contratada: currentUser?.modalidade_contratada || "Avulsa",
           valor_pago: valorDiaria,
           valor_diaria: valorDiaria,
@@ -1215,6 +1420,7 @@
           fb.classList.remove("hidden");
         }
       } finally {
+        esconderCarregamento();
         if (btn) {
           btn.disabled = false;
           btn.textContent = "Confirmar Agendamento";
